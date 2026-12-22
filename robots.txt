@@ -2,8 +2,16 @@
 ---
 
 User-agent: *
-Disallow: /website/*
-Disallow: */old/*
+Disallow: /website/
+# bjc-r: keep in sync with robots.txt in bjc-edc/bjc-r
+Disallow: /*/old/
+Disallow: /*/semi-old/
+Disallow: /*/very%20old/
+Disallow: /*/old-search-internet/
+Disallow: /*/unused-new-stuff/
+Disallow: /*/X-gps-data/
+Disallow: /*/drafts/
+Disallow: /bjc-r/utilities/
 
 {% if site.url != site.production_url %}
 User-agent: *
