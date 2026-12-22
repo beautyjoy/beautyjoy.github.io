@@ -14,6 +14,8 @@ Disallow: /*/drafts/
 Disallow: /bjc-r/utilities/
 # Locally hosted copy of the Blown to Bits PDFs (duplicate content)
 Disallow: /bjc-r/docs/blown-to-bits/
+Disallow: /*/old-labs/
+Disallow: /*/new-ideas/
 
 {% if site.url != site.production_url %}
 User-agent: *
