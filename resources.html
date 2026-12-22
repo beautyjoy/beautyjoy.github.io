@@ -42,7 +42,8 @@ filter_tags: snap students
 
                 {% if resource.link %}
                 <a href="{{ resource.link }}" class="resource-link">
-                    Link <i class="fa fa-external-link" aria-hidden="true"></i>
+                    Link <span class="sr-only">to {{ resource.name | strip_html }}</span>
+                    <i class="fa fa-external-link" aria-hidden="true"></i>
                 </a>
                 {% endif %}
             </div>
