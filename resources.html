@@ -31,9 +31,9 @@ filter_tags: snap students
             <div class="resource-title">
                 {% if resource.description %}
                 <a class="unstyled-link" href="#{{ resource_id }}" data-bs-toggle="collapse" aria-expanded="false" aria-controls="{{ resource_id }}">
-                <i class="fa fa-caret-right"></i>
+                <i class="fa-solid fa-caret-right"></i>
                 {% else %}
-                <i class="fa fa-circle"></i>
+                <i class="fa-solid fa-circle"></i>
                 {% endif %}
                 <span class="resource-name">{{ resource.name }}</span>
                 {% if resource.description %}
@@ -43,7 +43,7 @@ filter_tags: snap students
                 {% if resource.link %}
                 <a href="{{ resource.link }}" class="resource-link">
                     Link <span class="visually-hidden">to {{ resource.name | strip_html }}</span>
-                    <i class="fa fa-external-link" aria-hidden="true"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                 </a>
                 {% endif %}
             </div>

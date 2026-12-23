@@ -85,7 +85,7 @@ function setupPublicationsFilter() {
   var $empty = $('.publications-empty');
 
   function applyFilters() {
-    var query = $.trim($search.val()).toLowerCase();
+    var query = ($search.val() || '').trim().toLowerCase();
     var category = $category.val();
     var affiliation = $affiliation.val();
     var year = $year.val();
@@ -193,9 +193,10 @@ function setupContactForm() {
     $alert.append(text).append(alertButton);
     $messageContainer.append($alert);
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    $('html, body').animate({
-      scrollTop: $messageContainer.offset().top - 80 // clear the fixed navbar
-    }, reduceMotion ? 0 : 1000);
+    window.scrollTo({
+      top: $messageContainer.offset().top - 80, // clear the fixed navbar
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
   }
 
   function handleSuccess() {
@@ -217,17 +218,17 @@ function setupContactForm() {
     }, {});
 
     $form.find('button').html(
-      '<i class="fa fa-spin fa-spinner" aria-hidden="true"></i>&nbsp;Sending...'
+      '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>&nbsp;Sending...'
     ).attr('disabled', true);
-    $.ajax({
-      type: 'POST',
-      url: formURL,
-      dataType: 'json',
-      contentType: 'application/json',
-      data: JSON.stringify(formData),
-      success: handleSuccess,
-      error: handleFailure,
-      complete: restoreButtonText
-    })
+    fetch(formURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(formData)
+    }).then(function(response) {
+      if (!response.ok) {
+        throw new Error('Contact form request failed: ' + response.status);
+      }
+      handleSuccess();
+    }).catch(handleFailure).then(restoreButtonText);
   });
 }

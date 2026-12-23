@@ -674,17 +674,19 @@ blockquote {
   .resource-title {
     margin-bottom: 10px;
 
-    .fa {
+    .fa-solid {
       margin-right: 7px;
       margin-left: -21px;
 
-      &.fa-caret-down {
-        font-size: 18px;
+      // The caret and the dot are both list markers, so they take up the same
+      // 1em box and the resource names line up whichever one a row has.
+      &.fa-caret-right {
+        --fa-width: 1em;
       }
 
       &.fa-circle {
-        font-size: 8px;
-        margin-right: 10px;
+        --fa-width: 2em; // 1em of the surrounding text, at half the font size
+        font-size: 0.5em;
         vertical-align: middle;
       }
     }
@@ -696,7 +698,7 @@ blockquote {
     .resource-link {
       margin-left: 5px;
 
-      .fa-external-link {
+      .fa-arrow-up-right-from-square {
         font-size: 80%;
         margin-left: 2px;
       }
@@ -776,7 +778,8 @@ blockquote {
 
       &::before {
         content: "\f0da"; // fa-caret-right
-        font-family: FontAwesome;
+        font-family: "Font Awesome 7 Free";
+        font-weight: 900; // the solid style; other weights have no glyph
         margin-right: 8px;
       }
 
@@ -832,7 +835,7 @@ blockquote {
     font-size: 14px;
     text-decoration: none;
 
-    .fa {
+    .fa-brands {
       margin-right: 6px;
     }
 
