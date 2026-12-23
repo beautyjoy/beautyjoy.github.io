@@ -857,3 +857,11 @@ footer {
   max-width: 100%;
   height: auto;
 }
+
+// Third-party widgets (Stripe's buy button is a fixed 288px wide) can be wider
+// than a phone-width column. Scroll the widget inside its own box rather than
+// making the whole page scroll sideways.
+.external-embed {
+  max-width: 100%;
+  overflow-x: auto;
+}
