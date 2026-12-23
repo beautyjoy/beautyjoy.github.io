@@ -31,6 +31,7 @@ require 'axe-rspec'
 require 'axe-capybara'
 
 require_relative 'support/jekyll'
+require_relative 'support/capybara_chrome_reset'
 
 # Used to set the path for a local webserver.
 # Update this if you move this file.
@@ -51,6 +52,20 @@ end
 # Should be :chrome_headless in CI though.
 Capybara.default_driver = :chrome_headless
 Capybara.javascript_driver = :chrome_headless
+
+# Emulate a narrower (or wider) screen than the browser window. Headless Chrome
+# won't shrink its real window to phone widths, so this overrides the viewport
+# the page sees instead. Always pair with `reset_viewport`.
+def resize_viewport(width:, height:)
+  page.driver.browser.execute_cdp(
+    'Emulation.setDeviceMetricsOverride',
+    width:, height:, deviceScaleFactor: 1, mobile: false
+  )
+end
+
+def reset_viewport
+  page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
+end
 
 Capybara::Screenshot.register_driver(:chrome_headless) do |driver, path|
   driver.save_screenshot(path)

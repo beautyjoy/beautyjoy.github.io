@@ -9,4 +9,8 @@
     {{ site.baseurl }}/assets/img/people/blank-avatar.png
   {% endcapture %}
 {% endif %}
-<img src="{{ image_url }}" alt="{{ include.name }}">
+{% comment %}
+  The placeholder silhouette isn't a picture of anyone, so it's decorative (empty
+  alt); the person's name is in the heading right below it either way.
+{% endcomment %}
+<img src="{{ image_url | strip }}" alt="{% if include.image %}{{ include.name }}{% endif %}">
