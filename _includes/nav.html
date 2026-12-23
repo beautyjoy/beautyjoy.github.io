@@ -1,42 +1,36 @@
 {% include warning_nav.html %}
 
 <nav
-  class="navbar navbar-fixed-top navbar-inverse warning-nav-top"
+  class="navbar navbar-expand-md fixed-top navbar-bjc warning-nav-top"
+  data-bs-theme="dark"
   aria-label="Main">
   <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#main-navbar-collapse"
-              aria-expanded="false" aria-controls="main-navbar-collapse">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <!-- You'll want to use a responsive image option so this logo looks good on devices - I recommend using something like retina.js (do a quick Google search for it and you'll find it) -->
-      <a class="navbar-brand" href="{{ site.baseurl }}/" aria-label="home page">
-        <img alt="" src="{{ site.baseurl }}/assets/img/bjc.png" aria-hidden="true">
-      </a>
-    </div>
+    <!-- You'll want to use a responsive image option so this logo looks good on devices - I recommend using something like retina.js (do a quick Google search for it and you'll find it) -->
+    <a class="navbar-brand" href="{{ site.baseurl }}/" aria-label="home page">
+      <img alt="" src="{{ site.baseurl }}/assets/img/bjc.png" aria-hidden="true">
+    </a>
+    <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#main-navbar-collapse" aria-controls="main-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
     <!-- Collect the nav links, forms, and other content for toggling -->
-    <div class="collapse navbar-collapse navbar-ex1-collapse" id="main-navbar-collapse">
-      <ul class="nav navbar-nav list-unstyled">
+    <div class="collapse navbar-collapse" id="main-navbar-collapse">
+      <ul class="navbar-nav list-unstyled">
         {% for item in site.data.navbar %}
           {% if item.title %}
             {% assign menu = item %}
-            <li class="dropdown">
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+            <li class="nav-item dropdown">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">
                 <span class="hover-accent">{{ menu.title }}</span>
-                <span class="caret" aria-hidden="true"></span>
               </a>
               <ul class="dropdown-menu">
                 {% for link in menu.links %}
-                  {% include nav_link.html link=link %}
+                  {% include nav_link.html link=link class="dropdown-item" %}
                 {% endfor %}
               </ul>
             </li>
           {% else %}
-            {% include nav_link.html link=item %}
+            {% include nav_link.html link=item class="nav-link" item_class="nav-item" %}
           {% endif %}
         {% endfor %}
       </ul>

@@ -7,7 +7,6 @@ $(document).ready(function() {
   setupContactForm();
   setupResourcesContent();
   setupPublicationsFilter();
-  setupNavbarCollapse();
   labelNewTabLinks();
 });
 
@@ -15,19 +14,6 @@ $(window).on('resize orientation', function() {
   normalizeGridHeights();
   fitHeaderText();
 });
-
-/*
-  Bootstrap 3 sets `aria-expanded` on the collapsing <div> as well as on the
-  button that toggles it. The attribute only means something on the control, and
-  is invalid ARIA on a plain <div>, so drop it from the menu once Bootstrap is done.
-*/
-function setupNavbarCollapse() {
-  $('#main-navbar-collapse').on('shown.bs.collapse hidden.bs.collapse', function(event) {
-    if (event.target === this) {
-      $(this).removeAttr('aria-expanded');
-    }
-  });
-}
 
 /*
   Tell screen reader users when a link opens a new tab (WCAG technique G201),
@@ -51,13 +37,13 @@ function labelNewTabLinks() {
       // An aria-label replaces the link's contents, so the hint has to go there.
       $link.attr('aria-label', label + hint);
     }
-    $link.append($('<span>').addClass('sr-only js-newTabHint').text(hint));
+    $link.append($('<span>').addClass('visually-hidden js-newTabHint').text(hint));
   });
 }
 
 function setupResourcesContent() {
   // JS to show/hide resources by tags
-  $('.resources-filter').change(function() {
+  $('.resources-filter').on('change', function() {
     var selectedTag = $(this).val();
     if (selectedTag == "all") {
       $(this).parents('.section').nextAll('.section').show();
@@ -76,7 +62,7 @@ function setupResourcesContent() {
     }
   });
 
-  $('[data-toggle=collapse]').each(toggleResourceCarets);
+  $('[data-bs-toggle=collapse]').each(toggleResourceCarets);
 }
 
 /*
@@ -190,17 +176,21 @@ function toggleResourceCarets(idx, elm) {
 
 function setupContactForm() {
   function restoreButtonText() {
-    $('.js-contactForm').find('button').text('Submit').removeAttr('disabled');
+    $('.js-contactForm').find('button').text('Submit').prop('disabled', false);
   }
 
   function buildAlert(type, text) {
-    var alertButton = '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>';
+    var alertButton = '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
     var $messageContainer = $('.js-submitMessageTarget');
     // The container is a role="status" live region (see contact.html), so
     // screen readers announce the message when it's added.
-    var $alert = $('<div>').addClass('alert').addClass('alert-' + type);
-    $alert.append(alertButton).append(text);
-    $alert.alert();
+    var $alert = $('<div>')
+      .addClass('alert alert-dismissible fade show')
+      .addClass('alert-' + type)
+      .attr('role', 'alert');
+    // Bootstrap 5 handles [data-bs-dismiss="alert"] clicks via a delegated
+    // listener, so the alert needs no explicit initialization.
+    $alert.append(text).append(alertButton);
     $messageContainer.append($alert);
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
@@ -218,7 +208,7 @@ function setupContactForm() {
     buildAlert('danger', 'Uh-oh! Your message couldn\'t be sent. Please try again, or send a message to <a href="mailto:{{site.email}}">{{site.email}}</a>');
   }
 
-  $('.js-contactForm').submit(function (event) {
+  $('.js-contactForm').on('submit', function (event) {
     event.preventDefault();
     var $form = $('.js-contactForm');
     var formURL = 'https://arp3ezzi5l.execute-api.us-west-2.amazonaws.com/prod/send-email';
@@ -229,7 +219,7 @@ function setupContactForm() {
 
     $form.find('button').html(
       '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>&nbsp;Sending...'
-    ).attr('disabled', true);
+    ).prop('disabled', true);
     fetch(formURL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },

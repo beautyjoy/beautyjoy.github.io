@@ -5,18 +5,18 @@ header_background: class2
 ---
 
 {% capture section_content %}
-<div class="row partner-logos">
+<div class="row align-items-center justify-content-center partner-logos">
     {% for partner in site.data.partners %}
-    <div class="col-md-3 col-sm-4 col-xs-6 vcenter">
+    <div class="col-md-3 col-sm-4 col-6">
         <a href="{{ partner.url }}" target="_blank">
             <img src="{{ site.baseurl }}/assets/img/partners/{{ partner.img }}" alt="{{ partner.name }}">
         </a>
     </div>
     {% endfor %}
-    <div class="col-md-3 col-sm-4 col-xs-6 vcenter">
+    <div class="col-md-3 col-sm-4 col-6">
         <span class="lead">TeachCS.org</span>
     </div>
-    <div class="col-md-3 col-sm-4 col-xs-6 vcenter">
+    <div class="col-md-3 col-sm-4 col-6">
         <span class="lead">BJC Stars Corp</span>
     </div>
 </div>

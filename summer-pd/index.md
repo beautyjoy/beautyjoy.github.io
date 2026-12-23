@@ -81,7 +81,7 @@ Below is our 2027 PD schedule for our PD workshops and links to the PD Applicati
 
 <div class="table-responsive" role="region" aria-labelledby="pd-schedule-caption" tabindex="0">
 <table class="table table-striped table-bordered">
-<caption id="pd-schedule-caption" class="sr-only">BJC PD Summer 2027 workshop schedule</caption>
+<caption id="pd-schedule-caption" class="visually-hidden">BJC PD Summer 2027 workshop schedule</caption>
 <thead>
   <tr>
     <th scope ="col">Date</th>

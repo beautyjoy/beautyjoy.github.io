@@ -14,15 +14,15 @@ subtitle: Papers and Publications
 {% capture section_content %}
 <div class="publications-filter" role="search">
     <div class="row">
-        <div class="form-group col-sm-6">
-            <label for="pub-search" class="sr-only">Search publications</label>
+        <div class="mb-3 col-sm-6">
+            <label for="pub-search" class="visually-hidden">Search publications</label>
             <input type="search" id="pub-search" class="form-control"
                 placeholder="Search by title, author, or venue&hellip;"
                 aria-label="Search publications by title, author, or venue">
         </div>
-        <div class="form-group col-sm-2">
-            <label for="pub-category" class="sr-only">Filter by type</label>
-            <select id="pub-category" class="form-control" aria-label="Filter by publication type">
+        <div class="mb-3 col-sm-2">
+            <label for="pub-category" class="visually-hidden">Filter by type</label>
+            <select id="pub-category" class="form-select" aria-label="Filter by publication type">
                 <option value="all">All types</option>
                 <option value="paper">Papers</option>
                 <option value="poster">Posters</option>
@@ -32,17 +32,17 @@ subtitle: Papers and Publications
                 <option value="external evaluation">External evaluations</option>
             </select>
         </div>
-        <div class="form-group col-sm-2">
-            <label for="pub-affiliation" class="sr-only">Filter by authorship</label>
-            <select id="pub-affiliation" class="form-control" aria-label="Filter by authorship">
+        <div class="mb-3 col-sm-2">
+            <label for="pub-affiliation" class="visually-hidden">Filter by authorship</label>
+            <select id="pub-affiliation" class="form-select" aria-label="Filter by authorship">
                 <option value="all">All work</option>
                 <option value="bjc">BJC team</option>
                 <option value="external">External work</option>
             </select>
         </div>
-        <div class="form-group col-sm-2">
-            <label for="pub-year" class="sr-only">Filter by year</label>
-            <select id="pub-year" class="form-control" aria-label="Filter by year">
+        <div class="mb-3 col-sm-2">
+            <label for="pub-year" class="visually-hidden">Filter by year</label>
+            <select id="pub-year" class="form-select" aria-label="Filter by year">
                 <option value="all">All years</option>
                 {% for year in years %}
                 <option value="{{ year }}">{{ year }}</option>
@@ -75,8 +75,8 @@ subtitle: Papers and Publications
         {% else %}
         <span class="article-title">{{ article.title }}</span>
         {% endif %}
-        <span class="publication-type label label-default">{{ category }}</span>
-        {% if article.external %}<span class="publication-external label label-warning" title="No BJC team members are authors on this work">external work</span>{% endif %}
+        <span class="publication-type badge">{{ category }}</span>
+        {% if article.external %}<span class="publication-external badge" title="No BJC team members are authors on this work">external work</span>{% endif %}
         <div class="article-subheading">
             {{ article.authors }}. ({{ article.year }}).
             {% if article.external_link and article.external_link != '' %}<a href="{{ article.external_link }}" target="_blank" rel="noopener">{% endif %}
@@ -99,11 +99,12 @@ subtitle: Papers and Publications
 {% include section.html %}
 
 {% capture section_content %}
-<div class="col-sm-3 hidden-xs vcenter">
-    <img src="{{ site.baseurl }}/assets/img/jabberwocky.jpg" class="img-responsive"
+<div class="row align-items-center">
+<div class="col-sm-3 d-none d-sm-block">
+    <img src="{{ site.baseurl }}/assets/img/jabberwocky.jpg" class="img-fluid"
         alt="The Jabberwock, as illustrated by John Tenniel, 1871">
 </div>
-<div class="col-sm-9 col-xs-12 vcenter">
+<div class="col-sm-9 col-12">
     <p>Our "FRABJOUS CS" (Framing a
         Rigorous Approach to Beauty and Joy for Outreach to Underrepresented Students in Computing at Scale) NSF-funded project:
         <a href="{{ site.baseurl }}/documents/CE21-BYOBSummary.pdf"><strong>one-page summary</strong></a> and
@@ -115,6 +116,7 @@ subtitle: Papers and Publications
         O frabjous day! Callooh! Callay!"<br />
         He chortled in his joy.
     </em></small></p>
+</div>
 </div>
 {% endcapture %}
 {% include section.html %}

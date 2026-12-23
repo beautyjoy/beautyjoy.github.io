@@ -71,8 +71,8 @@ ALL_PAGES.each do |path|
       before do
         resize_viewport(width: 320, height: 800)
         visit(path)
-        find('.navbar-toggle').click
-        expect(page).to have_css('#main-navbar-collapse.in')
+        find('.navbar-toggler').click
+        expect(page).to have_css('#main-navbar-collapse.show')
       end
 
       after { reset_viewport }
