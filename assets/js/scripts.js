@@ -61,7 +61,7 @@ function setupPublicationsFilter() {
   var $empty = $('.publications-empty');
 
   function applyFilters() {
-    var query = $.trim($search.val()).toLowerCase();
+    var query = ($search.val() || '').trim().toLowerCase();
     var category = $category.val();
     var affiliation = $affiliation.val();
     var year = $year.val();
@@ -162,9 +162,7 @@ function setupContactForm() {
     $alert.append(alertButton).append(text);
     $alert.alert();
     $messageContainer.append($alert);
-    $('html, body').animate({
-      scrollTop: $messageContainer.offset().top
-    }, 1000);
+    $messageContainer[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function handleSuccess() {
@@ -173,7 +171,7 @@ function setupContactForm() {
   }
 
   function handleFailure() {
-    buildlAret('error', 'Uh-oh! You\'re message couldn\'t be sent. Please try again, or send a message to <a href="mailto:{{site.email}}">{{site.email}}</a>');
+    buildAlert('danger', 'Uh-oh! Your message couldn\'t be sent. Please try again, or send a message to <a href="mailto:{{site.email}}">{{site.email}}</a>');
   }
 
   $('.js-contactForm').submit(function (event) {
@@ -188,15 +186,15 @@ function setupContactForm() {
     $form.find('button').html(
       '<i class="fa fa-spin fa-spinner" aria-hidden=true></i>&nbsp;Sending...'
     ).attr('disabled', true);
-    $.ajax({
-      type: 'POST',
-      url: formURL,
-      dataType: 'json',
-      contentType: 'application/json',
-      data: JSON.stringify(formData),
-      success: handleSuccess,
-      error: handleFailure,
-      complete: restoreButtonText
-    })
+    fetch(formURL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(formData)
+    }).then(function(response) {
+      if (!response.ok) {
+        throw new Error('Contact form request failed: ' + response.status);
+      }
+      handleSuccess();
+    }).catch(handleFailure).then(restoreButtonText);
   });
 }
