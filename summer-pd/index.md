@@ -79,7 +79,9 @@ Below is our 2027 PD schedule for our PD workshops and links to the PD Applicati
 
 <!-- We also will be holding **regional workshops** in the following locations: -->
 
+<div class="table-responsive" role="region" aria-labelledby="pd-schedule-caption" tabindex="0">
 <table class="table table-striped table-bordered">
+<caption id="pd-schedule-caption" class="sr-only">BJC PD Summer 2027 workshop schedule</caption>
 <thead>
   <tr>
     <th scope ="col">Date</th>
@@ -125,6 +127,7 @@ Below is our 2027 PD schedule for our PD workshops and links to the PD Applicati
   </tr>
  </tbody>
 </table>
+</div>
 
 We do offer private PD workshops for school districts or organizations for a fee. If you are interested, please email us at [pd@bjc.berkeley.edu](mailto:pd@bjc.berkeley.edu).
 

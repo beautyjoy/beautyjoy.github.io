@@ -17,8 +17,12 @@ gem 'jekyll', '~> 4.4'
 gem 'kramdown'
 gem 'kramdown-parser-gfm'
 
-# Needed for Ruby 3, Jekyll < 4
+# No longer bundled with Ruby (3.0+), but still used to serve the site locally and in specs.
 gem 'webrick'
+
+# No longer a default gem as of Ruby 3.4. Liquid 4 (required by Jekyll 4) needs it
+# but doesn't declare it, so nothing else guarantees it's installed.
+gem 'bigdecimal'
 
 # Used for syncing content with aws
 # aws.cs10.org is a backup site
@@ -34,7 +38,7 @@ gem 'webrick'
 # If you have any plugins, put them here!
 group :jekyll_plugins do
   gem 'jekyll-feed'
-  gem 'jekyll-github-metadata', '~> 1.0'
+  gem 'jekyll-github-metadata', '~> 2.16'
   gem 'jekyll-redirect-from'
   gem 'jekyll-seo-tag'
   gem 'jekyll-sitemap'
