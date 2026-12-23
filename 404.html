@@ -25,13 +25,11 @@ early_javascript: |
       location.origin + '/archive' + location.pathname
     )
 
-    $.ajax({
-      method: 'GET',
-      url: '/archive' + location.pathname,
-      success: function () {
+    fetch('/archive' + location.pathname).then(function (response) {
+      if (response.ok) {
         location.href = '/archive' + location.pathname
       }
-    })
+    }).catch(function () {})
   }
 
   document.addEventListener("DOMContentLoaded", checkArchive);
