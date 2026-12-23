@@ -31,6 +31,7 @@ require 'axe-rspec'
 require 'axe-capybara'
 
 require_relative 'support/jekyll'
+require_relative 'support/capybara_chrome_reset'
 
 # Used to set the path for a local webserver.
 # Update this if you move this file.
