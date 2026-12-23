@@ -4,8 +4,9 @@
     {% include head.html %}
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     {% include nav.html %}
-    <main>
+    <main id="main-content" tabindex="-1">
       {{ content }}
     </main>
     {% include footer.html %}
