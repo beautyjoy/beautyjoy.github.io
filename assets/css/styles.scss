@@ -52,6 +52,63 @@ h4, .h4 { font-size: 18px; }
 h5, .h5 { font-size: 14px; }
 h6, .h6 { font-size: 12px; }
 
+// The navbar is fixed to the top of the window, so anything the browser scrolls
+// to (a focused link, an in-page anchor) would otherwise land underneath it.
+html {
+  scroll-padding-top: $body-margin-top + 16px;
+}
+
+// Keyboard users' first Tab stop: jumps past the navbar to the page content.
+// Hidden above the window until it receives focus.
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 8px;
+  z-index: 2000; // above the fixed navbar (1030)
+  padding: 10px 16px;
+  border-radius: 0 0 6px 6px;
+  background-color: $accent-color;
+  color: $dark-color;
+  font-weight: bold;
+
+  &:focus {
+    top: 0;
+    color: $dark-color;
+  }
+}
+
+// A two-tone focus ring (dark inner, yellow outer) so that one of the two
+// colors always contrasts with what's behind it: the site alternates between
+// near-white sections and the dark blue navbar, footer and photo headers.
+// This also restores an indicator where Bootstrap removes the outline
+// (buttons, nav links, form controls). Bootstrap 5's own component classes are
+// listed so this rule out-specifies their `outline: 0` focus styles.
+a, button, input, select, textarea, summary, [tabindex], [role="button"],
+.btn, .btn-close, .nav-link, .navbar-toggler, .dropdown-item,
+.form-control, .form-select {
+  &:focus-visible {
+    outline: 3px solid $accent-color;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px $dark-color;
+  }
+}
+
+// <main> is only focusable so the skip link can move focus into it.
+main:focus,
+main:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 h2, .h2 {
   padding-top: 8px;
   margin: 8px 0;
@@ -120,7 +177,9 @@ a {
 
   &:hover, &:focus {
     text-decoration: none;
-    color: $accent-dark;
+    // $accent-dark is only ~3:1 against the light section backgrounds;
+    // $accent-darker keeps hovered/focused link text above 4.5:1.
+    color: $accent-darker;
   }
 
   .hover-accent {
@@ -163,7 +222,11 @@ a {
 
   .grid-item & {
     width: 150px;
-    height: 150px;
+    // Shrink (staying round) when the column is narrower than the photo, as
+    // with two-across grids on a phone, rather than spilling out of the page.
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     margin: 0 auto;
     border: 5px solid $background-light;
   }
@@ -385,6 +448,11 @@ blockquote {
 
   a {
     color: inherit;
+
+    // Headers are dark, so the dark hover color used elsewhere would vanish.
+    &:hover, &:focus {
+      color: $accent-color;
+    }
   }
 }
 
@@ -394,6 +462,10 @@ blockquote {
   font-size: 20px;
   font-weight: bold;
   @include transition(border-color 0.2s ease, color 0.2s ease);
+  // Bootstrap keeps button text on one line, which pushes long labels off the
+  // side of a phone-width (320px) screen. Let them wrap instead.
+  white-space: normal;
+  max-width: calc(100% - 40px); // 100% less the 20px margins
 
   &.btn-md {
     margin-top: 10px;
@@ -419,13 +491,20 @@ blockquote {
       --bs-btn-active-bg: #{$primary-color};
       --bs-btn-disabled-bg: #{$lighter-blue};
     }
+
+    // The yellow accent used on dark headers is nearly invisible (1.2:1) on
+    // the light section backgrounds, so use the dark accent here instead.
+    &:not(.btn-primary):hover,
+    &:not(.btn-primary):focus {
+      border-color: $accent-darker;
+      color: $accent-darker;
+    }
   }
 
   &:hover, &:focus {
     @include transition(border-color 0.2s ease, color 0.2s ease);
     border-color: $accent-color;
     color: $accent-color;
-    outline: 0;
   }
 }
 
@@ -825,4 +904,24 @@ footer {
 
 .footer--requiredNotice {
   opacity: 0.95;
+}
+
+// Long unbroken strings (mostly URLs used as link text) wrap rather than
+// forcing the page to scroll sideways on narrow screens or when zoomed in.
+.section {
+  overflow-wrap: break-word;
+}
+
+// Illustrations on the payment pages have fixed pixel dimensions.
+.sr-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+// Third-party widgets (Stripe's buy button is a fixed 288px wide) can be wider
+// than a phone-width column. Scroll the widget inside its own box rather than
+// making the whole page scroll sideways.
+.external-embed {
+  max-width: 100%;
+  overflow-x: auto;
 }

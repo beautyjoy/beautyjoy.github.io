@@ -11,7 +11,7 @@ require 'spec_helper'
 # Tests are segmented in 2.0, 2.1 and 2.2+
 # In most places WCAG 2.1AA is the minimum requirement, but 2.2 is the current WCAG Standard.
 required_a11y_standards = %i[wcag2a wcag2aa wcag21a wcag21aa]
-complete_a11y_standards = %i[wcag22aa best-practice secion508]
+complete_a11y_standards = %i[wcag22aa best-practice section508]
 
 # axe-core rules that are not required to be accessible / do not apply
 # You may temporarily want to add rules here during development.
@@ -32,7 +32,8 @@ excluded_elements = [
 
 # We must call this to ensure the build it up-to-date.
 build_jekyll_site!
-ALL_PAGES = load_sitemap
+# The 404 page is deliberately left out of the sitemap, but people do land on it.
+ALL_PAGES = (load_sitemap + ['/404.html']).uniq
 puts "Running tests on #{ALL_PAGES.count} pages."
 puts "  - #{ALL_PAGES.join("\n  - ")}\n\n"
 
@@ -61,6 +62,30 @@ ALL_PAGES.each do |path|
       end
 
       include_context 'a11y tests'
+    end
+
+    # Phone-sized viewport with the collapsed navigation menu opened: this is a
+    # different layout (and different ARIA state) than the desktop page above.
+    # 320px is the width WCAG 1.4.10 (Reflow) requires content to work at.
+    context 'when mobile with the menu open' do
+      before do
+        resize_viewport(width: 320, height: 800)
+        visit(path)
+        find('.navbar-toggler').click
+        expect(page).to have_css('#main-navbar-collapse.show')
+      end
+
+      after { reset_viewport }
+
+      include_context 'a11y tests'
+
+      it 'does not scroll horizontally' do
+        # clientWidth, not innerWidth: the latter includes the vertical scrollbar.
+        overflow = page.evaluate_script(
+          'document.scrollingElement.scrollWidth - document.documentElement.clientWidth'
+        )
+        expect(overflow).to be <= 0, "page is #{overflow}px wider than its 320px viewport"
+      end
     end
 
     # context 'when dark mode' do

@@ -7,6 +7,7 @@ $(document).ready(function() {
   setupContactForm();
   setupResourcesContent();
   setupPublicationsFilter();
+  labelNewTabLinks();
 });
 
 $(window).on('resize orientation', function() {
@@ -15,8 +16,31 @@ $(window).on('resize orientation', function() {
 });
 
 /*
-  TODO
+  Tell screen reader users when a link opens a new tab (WCAG technique G201),
+  and stop the new tab from being able to script this one.
 */
+function labelNewTabLinks() {
+  $('a[target="_blank"]').each(function() {
+    var $link = $(this);
+    var rel = ($link.attr('rel') || '').split(/\s+/).filter(Boolean);
+    if (rel.indexOf('noopener') === -1) {
+      rel.push('noopener');
+      $link.attr('rel', rel.join(' '));
+    }
+
+    if ($link.find('.js-newTabHint').length) {
+      return;
+    }
+    var hint = ' (opens in a new tab)';
+    var label = $link.attr('aria-label');
+    if (label) {
+      // An aria-label replaces the link's contents, so the hint has to go there.
+      $link.attr('aria-label', label + hint);
+    }
+    $link.append($('<span>').addClass('visually-hidden js-newTabHint').text(hint));
+  });
+}
+
 function setupResourcesContent() {
   // JS to show/hide resources by tags
   $('.resources-filter').change(function() {
@@ -158,6 +182,8 @@ function setupContactForm() {
   function buildAlert(type, text) {
     var alertButton = '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
     var $messageContainer = $('.js-submitMessageTarget');
+    // The container is a role="status" live region (see contact.html), so
+    // screen readers announce the message when it's added.
     var $alert = $('<div>')
       .addClass('alert alert-dismissible fade show')
       .addClass('alert-' + type)
@@ -166,9 +192,10 @@ function setupContactForm() {
     // listener, so the alert needs no explicit initialization.
     $alert.append(text).append(alertButton);
     $messageContainer.append($alert);
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     $('html, body').animate({
-      scrollTop: $messageContainer.offset().top
-    }, 1000);
+      scrollTop: $messageContainer.offset().top - 80 // clear the fixed navbar
+    }, reduceMotion ? 0 : 1000);
   }
 
   function handleSuccess() {
@@ -177,7 +204,7 @@ function setupContactForm() {
   }
 
   function handleFailure() {
-    buildAlert('danger', 'Uh-oh! You\'re message couldn\'t be sent. Please try again, or send a message to <a href="mailto:{{site.email}}">{{site.email}}</a>');
+    buildAlert('danger', 'Uh-oh! Your message couldn\'t be sent. Please try again, or send a message to <a href="mailto:{{site.email}}">{{site.email}}</a>');
   }
 
   $('.js-contactForm').submit(function (event) {
@@ -190,7 +217,7 @@ function setupContactForm() {
     }, {});
 
     $form.find('button').html(
-      '<i class="fa fa-spin fa-spinner" aria-hidden=true></i>&nbsp;Sending...'
+      '<i class="fa fa-spin fa-spinner" aria-hidden="true"></i>&nbsp;Sending...'
     ).attr('disabled', true);
     $.ajax({
       type: 'POST',
