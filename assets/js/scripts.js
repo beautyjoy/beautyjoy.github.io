@@ -228,7 +228,7 @@ function setupContactForm() {
     }, {});
 
     $form.find('button').html(
-      '<i class="fa fa-spin fa-spinner" aria-hidden="true"></i>&nbsp;Sending...'
+      '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>&nbsp;Sending...'
     ).attr('disabled', true);
     fetch(formURL, {
       method: 'POST',

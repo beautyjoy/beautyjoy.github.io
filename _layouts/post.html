@@ -22,7 +22,7 @@ layout: default
          the SDK used to fill in for us. -->
     <a class="share-link" target="_blank" rel="noopener"
        href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}">
-      <i class="fa fa-facebook-square" aria-hidden="true"></i> Share on Facebook
+      <i class="fa-brands fa-square-facebook" aria-hidden="true"></i> Share on Facebook
     </a>
     <!-- Twitter -->
     <!-- <a href="https://twitter.com/share" class="twitter-share-button" data-show-count="false">Tweet</a>
@@ -32,11 +32,10 @@ layout: default
     <script>!function(d,s,id){var js,ajs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="https://assets.tumblr.com/share-button.js";ajs.parentNode.insertBefore(js,ajs);}}(document, "script", "tumblr-js");</script> -->
     <!-- Flipboard. Same treatment as Facebook: flbuttons.min.js replaced this
          anchor's class and contents outright with its own 45x20px widget, so
-         any styling here was a no-op. This is the URL that script built.
-         FA 4.6.3 has no Flipboard glyph, so fa-newspaper-o stands in. -->
+         any styling here was a no-op. This is the URL that script built. -->
     <a class="share-link" target="_blank" rel="noopener"
        href="https://share.flipboard.com/bookmarklet/popout?v=2&title={{ page.title | url_encode }}&url={{ page.url | absolute_url | url_encode }}">
-      <i class="fa fa-newspaper-o" aria-hidden="true"></i> Add to Flipboard Magazine
+      <i class="fa-brands fa-flipboard" aria-hidden="true"></i> Add to Flipboard Magazine
     </a>
 </div>
 {% endcapture %}
