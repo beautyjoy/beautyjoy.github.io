@@ -1,5 +1,5 @@
-<li>
-  <a href="{{ include.link.href }}">
+<li{% if include.item_class %} class="{{ include.item_class }}"{% endif %}>
+  <a class="{{ include.class }}" href="{{ include.link.href }}">
     <span class="hover-accent">{{ include.link.name }}</span>
   </a>
 </li>

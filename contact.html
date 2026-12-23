@@ -20,7 +20,7 @@ redirect_from:
 
 ## Social Profiles
 
-<div class="col-xs-12 social-icons">
+<div class="col-12 social-icons">
   <!-- <a href="https://twitter.com/{{site.twitter_username}}" aria-label="BJC Twitter">
     <i class="fa fa-twitter-square fa-2x" aria-hidden=true></i>
   </a> -->
@@ -37,12 +37,12 @@ redirect_from:
 
 {% capture section_content %}
 <div class="row">
-  <div class="col-md-8 col-sm-6 col-xs-12">
+  <div class="col-md-8 col-sm-6 col-12">
     <div class="js-submitMessageTarget"></div>
     <h2>Send a message</h2>
     <form class="js-contactForm">
-      <div class="form-group">
-        <label class="control-label requiredField" for="name">
+      <div class="mb-3">
+        <label class="form-label requiredField" for="name">
           Name <span>*</span>
         </label>
         <input
@@ -53,8 +53,8 @@ redirect_from:
           required
         />
       </div>
-      <div class="form-group">
-        <label class="control-label requiredField" for="email">
+      <div class="mb-3">
+        <label class="form-label requiredField" for="email">
           Email Address <span>*</span>
         </label>
         <input
@@ -65,8 +65,8 @@ redirect_from:
           required
         />
       </div>
-      <div class="form-group">
-        <label class="control-label" for="school_name">
+      <div class="mb-3">
+        <label class="form-label" for="school_name">
           With which school(s) are you associated?
         </label>
         <input
@@ -76,19 +76,19 @@ redirect_from:
           type="text"
         />
       </div>
-      <div class="form-group">
-        <label class="control-label" for="role">
+      <div class="mb-3">
+        <label class="form-label" for="role">
           What is your role?
         </label>
-        <select class="select form-control" id="role" name="role">
+        <select class="form-select" id="role" name="role">
           <option value="Teacher">Teacher</option>
           <option value="Administrator">Administrator</option>
           <option value="Parent">Parent</option>
           <option value="Other">Other</option>
         </select>
       </div>
-      <div class="form-group">
-        <label class="control-label requiredField" for="subject">
+      <div class="mb-3">
+        <label class="form-label requiredField" for="subject">
           Subject <span>*</span>
         </label>
         <input
@@ -99,8 +99,8 @@ redirect_from:
           required
         />
       </div>
-      <div class="form-group">
-        <label class="control-label requiredField" for="message">
+      <div class="mb-3">
+        <label class="form-label requiredField" for="message">
           Message <span>*</span>
         </label>
         <textarea
@@ -118,7 +118,7 @@ redirect_from:
     </form>
   </div>
 
-  <div class="col-md-4 col-sm-6 col-xs-12">
+  <div class="col-md-4 col-sm-6 col-12">
     {{ right_column | markdownify }}
   </div>
 </div>

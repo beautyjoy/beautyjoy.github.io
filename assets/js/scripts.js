@@ -38,7 +38,7 @@ function setupResourcesContent() {
     }
   });
 
-  $('[data-toggle=collapse]').each(toggleResourceCarets);
+  $('[data-bs-toggle=collapse]').each(toggleResourceCarets);
 }
 
 /*
@@ -156,11 +156,15 @@ function setupContactForm() {
   }
 
   function buildAlert(type, text) {
-    var alertButton = '<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>';
+    var alertButton = '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
     var $messageContainer = $('.js-submitMessageTarget');
-    var $alert = $('<div>').addClass('alert').addClass('alert-' + type);
-    $alert.append(alertButton).append(text);
-    $alert.alert();
+    var $alert = $('<div>')
+      .addClass('alert alert-dismissible fade show')
+      .addClass('alert-' + type)
+      .attr('role', 'alert');
+    // Bootstrap 5 handles [data-bs-dismiss="alert"] clicks via a delegated
+    // listener, so the alert needs no explicit initialization.
+    $alert.append(text).append(alertButton);
     $messageContainer.append($alert);
     $('html, body').animate({
       scrollTop: $messageContainer.offset().top
@@ -173,7 +177,7 @@ function setupContactForm() {
   }
 
   function handleFailure() {
-    buildlAret('error', 'Uh-oh! You\'re message couldn\'t be sent. Please try again, or send a message to <a href="mailto:{{site.email}}">{{site.email}}</a>');
+    buildAlert('danger', 'Uh-oh! You\'re message couldn\'t be sent. Please try again, or send a message to <a href="mailto:{{site.email}}">{{site.email}}</a>');
   }
 
   $('.js-contactForm').submit(function (event) {

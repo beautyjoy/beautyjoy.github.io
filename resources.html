@@ -30,7 +30,7 @@ filter_tags: snap students
         <li class="{{ resource.tags }}">
             <div class="resource-title">
                 {% if resource.description %}
-                <a class="unstyled-link" href="#{{ resource_id }}" data-toggle="collapse" aria-expanded="false" aria-controls="{{ resource_id }}">
+                <a class="unstyled-link" href="#{{ resource_id }}" data-bs-toggle="collapse" aria-expanded="false" aria-controls="{{ resource_id }}">
                 <i class="fa fa-caret-right"></i>
                 {% else %}
                 <i class="fa fa-circle"></i>
@@ -42,7 +42,7 @@ filter_tags: snap students
 
                 {% if resource.link %}
                 <a href="{{ resource.link }}" class="resource-link">
-                    Link <span class="sr-only">to {{ resource.name | strip_html }}</span>
+                    Link <span class="visually-hidden">to {{ resource.name | strip_html }}</span>
                     <i class="fa fa-external-link" aria-hidden="true"></i>
                 </a>
                 {% endif %}
@@ -173,13 +173,13 @@ filter_tags: snap students
 <div class="section grid-gallery snap-projects">
     <div class="container-fluid">
         <div class="row">
-            <div class="col-xs-12">
+            <div class="col-12">
                 <h2 class="text-center text-uppercase">Snap<em>!</em> Projects</h2>
             </div>
         </div>
         <div class="row">
             {% for project in site.data.snap-projects %}
-            <div class="col-md-3 col-xs-6 grid-item">
+            <div class="col-md-3 col-6 grid-item">
                 <div class="project-tile">
                     <img src="{{ site.baseurl }}/assets/img/project_thumbnails/{{ project.thumbnail }}"
                         alt="Thumbnail of Snap! project, '{{ project.title }}'">

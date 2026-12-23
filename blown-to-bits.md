@@ -4,7 +4,7 @@ title: Blown to Bits
 ---
 {% capture section_content %}
 
-<img src="{{ site.baseurl }}/assets/img/blown-to-bits.png" class="pull-right" height="250px" alt="Cover of the Blown to Bits book" />
+<img src="{{ site.baseurl }}/assets/img/blown-to-bits.png" class="float-end" height="250px" alt="Cover of the Blown to Bits book" />
 
 *Blown to Bits: Your Life, Liberty, and Happiness After the Digital Explosion* by Hal Abelson, Ken Ledeen, and Harry Lewis is the textbook used for the social implications labs in BJC. The book is licensed under a [Creative Commons BY-NC-SA](http://creativecommons.org/licenses/by-nc-sa/3.0/) license; see the [*Blown to Bits* home page](http://www.bitsbook.com/) for additional context.
 

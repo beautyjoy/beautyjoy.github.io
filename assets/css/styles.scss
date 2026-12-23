@@ -37,9 +37,20 @@ body {
   // with min page height exceeding screen height,
   // causing scrolling even on short pages
 
-  // Increse BS3's base font size for better accessibility
+  // Keep a 16px base font size for better accessibility (also BS5's default)
   font-size: 16px;
 }
+
+// Bootstrap 5's Reboot removes heading top margins and uses larger, lighter
+// headings than Bootstrap 3 did. Restore the BS3 scale the site was designed with.
+h1, .h1, h2, .h2, h3, .h3 { margin-top: 20px; }
+h4, .h4, h5, .h5, h6, .h6 { margin-top: 10px; }
+h1, .h1 { font-size: 36px; }
+h2, .h2 { font-size: 30px; }
+h3, .h3 { font-size: 24px; }
+h4, .h4 { font-size: 18px; }
+h5, .h5 { font-size: 14px; }
+h6, .h6 { font-size: 12px; }
 
 h2, .h2 {
   padding-top: 8px;
@@ -52,8 +63,10 @@ h1, h2, h3, h4, h5, h6,
   font-weight: 900;
   margin-bottom: 20px;
 
-  // Override BS3's lighter color
-  & small {
+  & small, & .small {
+    font-size: 65%;
+    font-weight: normal;
+    line-height: 1;
     color: inherit;
   }
 
@@ -72,8 +85,11 @@ a, p, li, td {
   }
 }
 
+// .page-header was removed in Bootstrap 5; this mirrors the BS3 styling.
 .page-header {
   margin-top: 20px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid $background-dark;
 }
 
 .list-unstyled li:before {
@@ -183,16 +199,34 @@ a.anchor {
   visibility: hidden;
 }
 
-blockquote {
-  // Negate Bootstrap's increased font size for blockquotes
-  font-size: inherit;
+// Bootstrap 5's default inline-code pink (#d63384) fails WCAG contrast on our
+// grey section backgrounds; use Bootstrap 3's darker shade instead.
+:root {
+  --bs-code-color: #c7254e;
 }
 
-.navbar-inverse {
+blockquote {
+  // Bootstrap 5 blockquotes have no border; keep the BS3-style left rule.
+  font-size: inherit;
+  padding: 10px 20px;
+  margin: 0 0 20px;
+  border-left: 5px solid $background-dark;
+}
+
+.navbar-bjc {
   padding: 0;
   background-color: $dark-color;
   font-family: $header-font-stack;
   border: none;
+
+  // Bootstrap 5 navbar and dropdown theming hooks
+  --bs-navbar-color: #{$inverted-text-color};
+  --bs-navbar-hover-color: #{$inverted-text-color};
+  --bs-navbar-active-color: #{$inverted-text-color};
+  --bs-navbar-toggler-border-color: #{$primary-color};
+  --bs-navbar-toggler-focus-width: 0.15rem;
+  // Yellow "hamburger" bars to match the site accent color
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23F2E205' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 
   .navbar-brand {
     color: $inverted-text-color;
@@ -218,11 +252,17 @@ blockquote {
     // Only the top-level items
     > li > a,
     > li > button {
-      padding-bottom: 10px;
+      padding: 10px 15px;
     }
 
     .dropdown-menu {
-      background-color: $dark-color;
+      --bs-dropdown-bg: #{$dark-color};
+      --bs-dropdown-border-color: rgba(255, 255, 255, 0.15);
+      --bs-dropdown-link-color: #{$inverted-text-color};
+      --bs-dropdown-link-hover-color: #{$inverted-text-color};
+      --bs-dropdown-link-hover-bg: transparent;
+      --bs-dropdown-link-active-color: #{$inverted-text-color};
+      --bs-dropdown-link-active-bg: transparent;
 
       span {
         color: $inverted-text-color;
@@ -235,21 +275,20 @@ blockquote {
     }
   }
 
-  .navbar-toggle {
-    border-color: $primary-color;
-    margin-top: 11px;
+  @media (min-width: 768px) {
+    .navbar-nav > li > a,
+    .navbar-nav > li > button {
+      padding: 15px 15px 10px;
+    }
+  }
+
+  .navbar-toggler {
+    margin: 0 15px;
+    padding: 6px 10px;
 
     &:focus, &:hover {
       background-color: $primary-color;
     }
-
-    .icon-bar {
-      background-color: $accent-color;
-    }
-  }
-
-  .navbar-collapse {
-    max-height: none;
   }
 
   .trapezoid {
@@ -257,7 +296,7 @@ blockquote {
   }
 }
 
-.nav-pills.nav-stacked {
+.nav-pills.flex-column {
   margin-top: 10px;
 
   a {
@@ -281,6 +320,18 @@ blockquote {
   background-size: cover;
   color: #fff;
   text-align: center;
+  // .jumbotron was removed in Bootstrap 5; these are the BS3 defaults we relied on.
+  padding: 30px 0;
+
+  @media (min-width: 768px) {
+    padding: 48px 0;
+  }
+
+  p {
+    margin-bottom: 15px;
+    font-size: 21px;
+    font-weight: 200;
+  }
 
   img {
     min-height: 300px;
@@ -363,6 +414,10 @@ blockquote {
 
     &.btn-primary {
       color: white;
+      --bs-btn-bg: #{$lighter-blue};
+      --bs-btn-hover-bg: #{$primary-color};
+      --bs-btn-active-bg: #{$primary-color};
+      --bs-btn-disabled-bg: #{$lighter-blue};
     }
   }
 
@@ -410,7 +465,7 @@ blockquote {
     margin: 24px 0;
     text-align: center;
 
-    .img-responsive {
+    .img-fluid {
       margin: 0 auto;
     }
   }
@@ -464,12 +519,13 @@ blockquote {
 .grid-gallery {
   text-align: center;
 
+  // Center incomplete rows (BS5 rows are flexbox, so inline-block no longer applies)
+  &.row, .row {
+    justify-content: center;
+  }
+
   .grid-item {
-    // Change float to inline-block so elements of varying height will line up horizontally
-    float: none;
-    display: inline-block;
-    vertical-align: top;
-    margin: 10px 0 10px -4px; // Negative margin-left to negate the space between inline-block elements
+    margin: 10px 0;
 
     .circle-frame {
       position: relative;
@@ -522,6 +578,7 @@ blockquote {
 
 .internal-links-nav {
   li a {
+    display: block;
     padding: 10px 0;
   }
 }

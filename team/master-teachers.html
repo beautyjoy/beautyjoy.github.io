@@ -8,7 +8,7 @@ header_background: group2
 <div class="row grid-gallery master-teachers">
     {% assign master_teachers = site.data.people | where_exp: "item", "item.teams contains 'master-teachers'" | sort: 'name' %}
     {% for profile in master_teachers %}
-    <div class="col-sm-3 col-xs-6 grid-item">
+    <div class="col-sm-3 col-6 grid-item">
         <div class="circle-frame">
             {% include profile-photo.html image=profile.image name=profile.name %}
         </div>
