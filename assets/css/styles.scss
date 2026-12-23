@@ -697,6 +697,9 @@ blockquote {
 
     .resource-link {
       margin-left: 5px;
+      // Keep "Link" and its icon together as one 24px-tall touch target
+      // (WCAG 2.2 target-size) instead of wrapping across lines on phones.
+      display: inline-block;
 
       .fa-arrow-up-right-from-square {
         font-size: 80%;

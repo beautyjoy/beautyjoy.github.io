@@ -43,7 +43,7 @@ function labelNewTabLinks() {
 
 function setupResourcesContent() {
   // JS to show/hide resources by tags
-  $('.resources-filter').change(function() {
+  $('.resources-filter').on('change', function() {
     var selectedTag = $(this).val();
     if (selectedTag == "all") {
       $(this).parents('.section').nextAll('.section').show();
@@ -176,7 +176,7 @@ function toggleResourceCarets(idx, elm) {
 
 function setupContactForm() {
   function restoreButtonText() {
-    $('.js-contactForm').find('button').text('Submit').removeAttr('disabled');
+    $('.js-contactForm').find('button').text('Submit').prop('disabled', false);
   }
 
   function buildAlert(type, text) {
@@ -208,7 +208,7 @@ function setupContactForm() {
     buildAlert('danger', 'Uh-oh! Your message couldn\'t be sent. Please try again, or send a message to <a href="mailto:{{site.email}}">{{site.email}}</a>');
   }
 
-  $('.js-contactForm').submit(function (event) {
+  $('.js-contactForm').on('submit', function (event) {
     event.preventDefault();
     var $form = $('.js-contactForm');
     var formURL = 'https://arp3ezzi5l.execute-api.us-west-2.amazonaws.com/prod/send-email';
@@ -219,7 +219,7 @@ function setupContactForm() {
 
     $form.find('button').html(
       '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>&nbsp;Sending...'
-    ).attr('disabled', true);
+    ).prop('disabled', true);
     fetch(formURL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
