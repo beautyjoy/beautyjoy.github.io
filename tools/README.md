@@ -1,3 +1,57 @@
+# Site tooling
+
+* [Release news](#release-news) — news posts generated from GitHub releases
+* [Publications tooling](#publications-tooling) — keeping the Research page up to date
+
+# Release news
+
+`release_news.rb` turns the GitHub releases of related projects into news posts
+in `_posts/`, so they show up on the [News](../news.html) and
+[Announcements](../announcements.html) pages.
+
+| Short name | Repository |
+|------------|------------|
+| Snap! | [jmoenig/Snap](https://github.com/jmoenig/Snap/releases) |
+| BJC Curriculum | [bjc-edc/bjc-r](https://github.com/bjc-edc/bjc-r/releases) |
+| Snap! Community | [snap-cloud/snapCloud](https://github.com/snap-cloud/snapCloud/releases) |
+| Snap! Manual | [snap-cloud/manual](https://github.com/snap-cloud/manual/releases) |
+
+(Edit `REPOS` at the top of the script to change the list.)
+
+```sh
+ruby tools/release_news.rb --dry-run   # list the posts that would be created
+ruby tools/release_news.rb             # create them
+```
+
+It needs only Ruby's standard library. Set `GITHUB_TOKEN` (e.g.
+`GITHUB_TOKEN=$(gh auth token)`) if you hit GitHub's anonymous rate limit.
+
+Each post is titled `[short name] Update: [release title]`, dated when the
+release was published, and contains the release notes. A release is skipped if
+it is a draft, has no release notes, or has a title that is just a timestamp
+(e.g. `2026-12-20T00-35-36`).
+
+Parts of the release notes that are too technical for a news post are left out:
+sections headed "What's Changed", "PR Log", "PR Changelog", or "New
+Contributors", and any "Full Changelog" line. A release with nothing left after
+that is skipped too. The lists are `EXCLUDED_SECTIONS` and `EXCLUDED_LINES` in
+the script; `MORE_LINKS` adds a closing link to every post for a repository
+(BJC Curriculum posts link to the curriculum's development updates page).
+
+**Which releases become posts:** `release_news_state.json` records the newest
+release seen for each repository. The first time a repository is seen, its most
+recent 10 postable releases are backfilled (`--backfill N` to change that).
+After that, only releases published since the recorded one become posts. So:
+
+* Generated posts are ordinary files — edit or delete them freely. They are
+  never overwritten, and a deleted post won't come back.
+* To redo the backfill for a repository, remove its entry from
+  `release_news_state.json` (existing post files are still left alone).
+
+The [Release news workflow](../.github/workflows/release-news.yml) runs the
+script every Tuesday, commits any new posts to `main`, and starts the Pages
+deploy. It can also be run by hand from the Actions tab.
+
 # Publications tooling
 
 Helpers for keeping the [Research page](../research.html) up to date. The page

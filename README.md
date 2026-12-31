@@ -45,6 +45,7 @@ If you're editing a file and see an `{% include ... %}` tag, you'll find that co
 -   **Adding a new post**: Simply create a new Markdown file in the `_posts` folder, as per default Jekyll behavior. It will also show up automatically on the "News" page.
 	* _Make sure_, that each post contains the correct "front matter", between two `---`, otherwise it will not be rendered.
 	* Posts that have a date in the future, will be displayed only once that date has arrived.
+	* Posts about new releases of Snap<em>!</em>, the BJC curriculum, etc. are generated weekly from GitHub releases. See [`tools/README.md`](tools/README.md#release-news).
 -   **Naming conventions**: As per HTML/CSS style guides, all HTML IDs and classes are separated by hyphens.
     Filenames *should* also be separated by hyphens (especially if they appear in user-facing URLs), but many of the image filenames are a mess.
     All Jekyll/template variables are using snake_case.
