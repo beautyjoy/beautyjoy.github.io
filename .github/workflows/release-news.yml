@@ -1,0 +1,56 @@
+name: Release news
+
+# Creates news posts from the GitHub releases of related projects
+# (Snap!, the BJC curriculum, ...). See tools/release_news.rb.
+on:
+  schedule:
+    # Every Tuesday at 16:00 UTC (morning in California).
+    - cron: "0 16 * * 2"
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the new posts
+  actions: write # start the Pages deploy
+
+concurrency:
+  group: release-news
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    # Scheduled runs only make sense on the real site, not on forks.
+    if: github.event_name != 'schedule' || github.repository == 'beautyjoy/beautyjoy.github.io'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Ruby
+        # Uses the .ruby-version in the root directory. The script only needs
+        # the standard library, so there is no `bundle install`.
+        uses: ruby/setup-ruby@v1
+      - name: Generate posts from new releases
+        run: ruby tools/release_news.rb
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit new posts
+        id: commit
+        run: |
+          git add _posts tools/release_news_state.json
+          if git diff --cached --quiet; then
+            echo "No new releases."
+            exit 0
+          fi
+          count=$(git diff --cached --name-only --diff-filter=A -- _posts | wc -l | tr -d ' ')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add ${count} news post(s) from GitHub releases"
+          git push
+          echo "posts=${count}" >> "$GITHUB_OUTPUT"
+      - name: Deploy the site
+        # Pushes made with the workflow's own token don't trigger other
+        # workflows, so the Pages deploy has to be started explicitly.
+        if: steps.commit.outputs.posts > 0
+        run: gh workflow run jekyll.yml --ref "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}
