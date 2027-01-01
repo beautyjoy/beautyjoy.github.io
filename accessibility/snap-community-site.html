@@ -1,0 +1,428 @@
+---
+layout: page
+title: "Snap<em>!</em> Community Site: Accessibility Conformance Report"
+head_title: "Snap! Community Site: Accessibility Conformance Report"
+permalink: /accessibility/snap-community-site/
+---
+{% comment %}
+  Generated from the same source as the PDF. Do not edit by hand: change the
+  report source and run its html/build-site.js again.
+{% endcomment %}
+{% capture section_content %}
+<p>
+  <a href="{{ site.baseurl }}/accessibility/">All accessibility reports</a> |
+  <a href="{{ site.baseurl }}/documents/accessibility/snap-community-site-vpat-2.5rev-int.pdf">This report as a PDF</a>
+</p>
+{% include accessibility-disclosure.html %}
+<nav aria-labelledby="report-contents">
+<h2 id="report-contents">Contents</h2>
+<ul>
+<li><a href="#product-description">Product Description</a></li>
+<li><a href="#contact-information">Contact Information</a></li>
+<li><a href="#notes">Notes</a></li>
+<li><a href="#evaluation-methods-used">Evaluation Methods Used</a></li>
+<li><a href="#applicable-standards-guidelines">Applicable Standards/Guidelines</a></li>
+<li><a href="#terms">Terms</a></li>
+<li><a href="#wcag-2-x-report">WCAG 2.x Report</a>
+<ul>
+<li><a href="#table-1-success-criteria-level-a">Table 1: Success Criteria, Level A</a></li>
+<li><a href="#table-2-success-criteria-level-aa">Table 2: Success Criteria, Level AA</a></li>
+<li><a href="#table-3-success-criteria-level-aaa">Table 3: Success Criteria, Level AAA</a></li>
+</ul></li>
+<li><a href="#revised-section-508-report">Revised Section 508 Report</a>
+<ul>
+<li><a href="#chapter-3-functional-performance-criteria-fpc">Chapter 3: Functional Performance Criteria (FPC)</a></li>
+<li><a href="#chapter-4-hardware">Chapter 4: Hardware</a></li>
+<li><a href="#chapter-5-software">Chapter 5: Software</a></li>
+<li><a href="#chapter-6-support-documentation-and-services">Chapter 6: Support Documentation and Services</a></li>
+</ul></li>
+<li><a href="#en-301-549-report">EN 301 549 Report</a>
+<ul>
+<li><a href="#clause-4-functional-performance-statements-fps">Clause 4: Functional Performance Statements (FPS)</a></li>
+<li><a href="#clause-5-generic-requirements">Clause 5: Generic Requirements</a></li>
+<li><a href="#clause-6-ict-with-two-way-voice-communication">Clause 6: ICT with Two-Way Voice Communication</a></li>
+<li><a href="#clause-7-ict-with-video-capabilities">Clause 7: ICT with Video Capabilities</a></li>
+<li><a href="#clause-8-hardware">Clause 8: Hardware</a></li>
+<li><a href="#clause-9-web-see-wcag-2-x-report">Clause 9: Web (see WCAG 2.x Report)</a></li>
+<li><a href="#clause-10-non-web-documents">Clause 10: Non-Web Documents</a></li>
+<li><a href="#clause-11-software">Clause 11: Software</a></li>
+<li><a href="#clause-12-documentation-and-support-services">Clause 12: Documentation and Support Services</a></li>
+<li><a href="#clause-13-ict-providing-relay-or-emergency-service-access">Clause 13: ICT Providing Relay or Emergency Service Access</a></li>
+</ul></li>
+<li><a href="#legal-disclaimer-snap">Legal Disclaimer (Snap<em>!</em>)</a></li>
+</ul>
+</nav>
+<p><strong>International Edition</strong></p>
+<p><strong>(Based on VPAT® Version 2.5Rev)</strong></p>
+<p><strong>Name of Product/Version: </strong>Snap<em>!</em> Community Site (snap.berkeley.edu), December 2026</p>
+<p><strong>Report Date: </strong>December 31, 2026</p>
+<h2 id="product-description">Product Description</h2>
+<p>The Snap<em>!</em> community site at <a href="https://snap.berkeley.edu">https://snap.berkeley.edu</a> is the website of the Snap<em>!</em> programming language. It provides user accounts, shared and published projects, collections, user profiles, search, and information pages about Snap<em>!</em>. Project pages embed the Snap<em>!</em> project player. The site runs on the open-source Snap<em>!</em>Cloud software. Snap<em>!</em> is brought to you by UC Berkeley and SAP.</p>
+<h2 id="contact-information">Contact Information</h2>
+<ul>
+<li>Email: <a href="mailto:contact@snap.berkeley.edu">contact@snap.berkeley.edu</a>
+</li>
+<li>Forum: <a href="https://forum.snap.berkeley.edu">https://forum.snap.berkeley.edu</a>
+</li>
+<li>Website: <a href="https://snap.berkeley.edu">https://snap.berkeley.edu</a>
+</li></ul>
+<h2 id="notes">Notes</h2>
+<p>Version. The site has no version number. This report describes the Snap<em>!</em>Cloud source code at <a href="https://github.com/snap-cloud/snapCloud">https://github.com/snap-cloud/snapCloud</a>, main branch, commit 942c541 of December 26, 2026. The live site was checked on the report date and matched this code on the pages checked (home, log in, explore and versions pages, and the site’s main script).</p>
+<p>Scope. This report covers the site’s own pages: home, explore, search, project, collection and profile pages, account pages (sign up, log in, password and email changes), and the information pages. Not covered: the Snap<em>!</em> programming environment at /snap, which has its own report (“Snap<em>!</em> 12.4.6”); administrator, moderator and teacher pages; the forum; and UC Berkeley pages linked from the footer.</p>
+<p>Embedded projects. Project pages show the project in the Snap<em>!</em> player inside an iframe. The player is part of Snap<em>!</em> and has the limitations described in the Snap<em>!</em> 12.4.6 report: it is drawn on a canvas, is not exposed to assistive technology, and keyboard focus cannot leave it. Where the player keeps a project page from meeting a criterion, the rating is Partially Supports and the remark starts with “Embedded player”.</p>
+<p>User-generated content. Projects, project names and notes, thumbnails, collections and profile text are written by users. They can be in any language, can contain motion, flashing or sound, and are not evaluated. Ratings describe the site’s own pages and controls.</p>
+<p>Section 508 exception. The site does not meet all WCAG 2.0 Level A and AA success criteria, so the exception in 501.1 does not apply and section 502 is reported.</p>
+<h2 id="evaluation-methods-used">Evaluation Methods Used</h2>
+<p>The evaluation was carried out in December 2026 using:</p>
+<ul>
+<li>Review of the site’s templates, style sheets and scripts.
+</li>
+<li>Automated checks with axe-core 4.14.1 (WCAG 2.0, 2.1 and 2.2 Level A and AA rules) on 45 pages rendered from the site’s templates with sample data, in signed-out, signed-in and owner states.
+</li>
+<li>Scripted checks in Chromium (Chrome for Testing 159, driven by Playwright): keyboard operation and focus order, focus visibility, reflow at 320 CSS pixels, text spacing, target size, forced colors, and the site’s confirmation dialogs.
+</li>
+<li>Comparison of live pages at snap.berkeley.edu with the reviewed code.
+</li></ul>
+<p>Not done for this report: testing with screen readers or other assistive technology, testing with users with disabilities, testing on touch devices, and testing in Firefox or Safari. axe-core could not determine contrast for 19 elements, and not all of these were checked by hand.</p>
+<h2 id="applicable-standards-guidelines">Applicable Standards/Guidelines</h2>
+<p>This report covers the degree of conformance for the following accessibility standard/guidelines:</p>
+<div class="table-responsive" role="region" aria-labelledby="applicable-standards-guidelines" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="applicable-standards-guidelines">
+<thead>
+<tr><th scope="col">Standard/Guideline</th><th scope="col">Included In Report</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><a href="http://www.w3.org/TR/2008/REC-WCAG20-20081211">Web Content Accessibility Guidelines 2.0</a></th><td><p>Level A (Yes)</p><p>Level AA (Yes)</p><p>Level AAA (No)</p></td></tr>
+<tr><th scope="row"><a href="https://www.w3.org/TR/WCAG21">Web Content Accessibility Guidelines 2.1</a></th><td><p>Level A (Yes)</p><p>Level AA (Yes)</p><p>Level AAA (No)</p></td></tr>
+<tr><th scope="row"><a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines 2.2</a></th><td><p>Level A (Yes)</p><p>Level AA (Yes)</p><p>Level AAA (No)</p></td></tr>
+<tr><th scope="row"><a href="https://www.access-board.gov/ict/">Revised Section 508 standards published January 18, 2017 and corrected January 22, 2018</a></th><td>Yes</td></tr>
+<tr><th scope="row"><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.01.01_60/en_301549v030101p.pdf">EN 301 549 Accessibility requirements for ICT products and services - V3.1.1 (2019-11)</a> AND <a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf">EN 301 549 Accessibility requirements for ICT products and services - V3.2.1 (2021-03)</a></th><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="terms">Terms</h2>
+<p>The terms used in the Conformance Level information are defined as follows:</p>
+<ul>
+<li><strong>Supports: </strong>The functionality of the product has at least one method that meets the criterion without known defects or meets with equivalent facilitation.
+</li>
+<li><strong>Partially Supports: </strong>Some functionality of the product does not meet the criterion.
+</li>
+<li><strong>Does Not Support: </strong>The majority of product functionality does not meet the criterion.
+</li>
+<li><strong>Not Applicable: </strong>The criterion is not relevant to the product.
+</li>
+<li><strong>Not Evaluated: </strong>The product has not been evaluated against the criterion. This can only be used in WCAG Level AAA criteria.
+</li></ul>
+<h2 id="wcag-2-x-report">WCAG 2.x Report</h2>
+<p>Tables 1 and 2 also document conformance with:</p>
+<ul>
+<li>EN 301 549:
+<ul>
+<li>Clause 9 - Web
+</li>
+<li>Clauses 10.1-10.4 of Clause 10 - Non-Web documents
+</li>
+<li>Clauses 11.1-11.4 and 11.8.2 of Clause 11 - Software
+</li>
+<li>Clauses 12.1.2 and 12.2.4 of Clause 12 - Documentation and support services
+</li></ul>
+</li>
+<li>Revised Section 508:
+<ul>
+<li>Chapter 5 - 501.1 Scope and 504.2 Content Creation or Editing
+</li>
+<li>Chapter 6 - 602.3 Electronic Support Documentation
+</li></ul>
+</li></ul>
+<p>Note: When reporting on conformance with the WCAG 2.x Success Criteria, they are scoped for full pages, complete processes, and accessibility-supported ways of using technology as documented in the <a href="https://www.w3.org/TR/WCAG21/#conformance-reqs">WCAG 2.1 Conformance Requirements</a>.</p>
+<h3 id="table-1-success-criteria-level-a">Table 1: Success Criteria, Level A</h3>
+<p><strong>Notes: </strong>Answers are for the Web component. The site is not an authoring tool, and has no separate electronic documentation beyond its own pages.</p>
+<div class="table-responsive" role="region" aria-labelledby="table-1-success-criteria-level-a" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="table-1-success-criteria-level-a">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#text-equiv-all">1.1.1 Non-text Content</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.1.1 (Web); 10.1.1.1 (Non-web document); 11.1.1.1.1 (Open Functionality Software); 11.1.1.1.2 (Closed Functionality Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td><p>Web: Site images, icons and image links have text alternatives. Exceptions: project thumbnails get a generated alternative (the project name plus “thumbnail”); the shared and published status icons are described only by a title attribute; the control icons on the stand-alone embed view (/embed) have no accessible name.</p><p>Embedded player: no text alternative.</p></td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-av-only-alt">1.2.1 Audio-only and Video-only (Prerecorded)</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.1 (Web); 10.1.2.1 (Non-web document); 11.1.2.1.1 (Open Functionality Software); 11.1.2.1.2.1 and 11.1.2.1.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The site’s own pages contain no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-captions">1.2.2 Captions (Prerecorded)</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.2 (Web); 10.1.2.2 (Non-web document); 11.1.2.2 (Open Functionality Software); 11.1.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The site’s own pages contain no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-audio-desc">1.2.3 Audio Description or Media Alternative (Prerecorded)</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.3 (Web); 10.1.2.3 (Non-web document); 11.1.2.3.1 (Open Functionality Software); 11.1.2.3.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The site’s own pages contain no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#content-structure-separation-programmatic">1.3.1 Info and Relationships</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.1 (Web); 10.1.3.1 (Non-web document); 11.1.3.1.1 (Open Functionality Software); 11.1.3.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td><p>Web: Pages use headings, landmarks, lists and labeled form fields. Exceptions: the site’s confirmation and message dialogs have no dialog role or accessible name, and shared and published status is given by icons with only a title attribute.</p><p>Embedded player: no structure is exposed.</p></td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#content-structure-separation-sequence">1.3.2 Meaningful Sequence</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.2 (Web); 10.1.3.2 (Non-web document); 11.1.3.2.1 (Open Functionality Software); 11.1.3.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td><p>Web: Site pages read in a meaningful order.</p><p>Embedded player: no programmatically determinable reading order.</p></td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#content-structure-separation-understanding">1.3.3 Sensory Characteristics</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.3 (Web); 10.1.3.3 (Non-web document); 11.1.3.3 (Open Functionality Software); 11.1.3.3 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Instructions do not depend only on shape, color, size, location or sound.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-without-color">1.4.1 Use of Color</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.1 (Web); 10.1.4.1 (Non-web document); 11.1.4.1 (Open Functionality Software); 11.1.4.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Color is not the only way information is conveyed. Links in text have 3.75:1 contrast with the surrounding text and are underlined on hover and focus.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-dis-audio">1.4.2 Audio Control</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.2 (Web); 10.1.4.2 (Non-web document); 11.1.4.2 (Open Functionality Software); 11.1.4.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: No page plays sound automatically. A project on a project page starts only when the user starts it.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#keyboard-operation-keyboard-operable">2.1.1 Keyboard</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.1.1 (Web); 10.2.1.1 (Non-web document); 11.2.1.1.1 (Open Functionality Software); 11.2.1.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td><p>Web: Navigation, search, forms, project and collection listings, and the buttons on project pages work from the keyboard. Exceptions (links without an href attribute, which cannot receive keyboard focus): Log Out, the items in the language menu, “Follow this user”, “Delete my Account”, and the collection owner’s controls (unpublish, unshare, delete, remove a project, set thumbnail, add or remove an editor). The control icons on the stand-alone embed view (/embed) also need a pointer.</p><p>Embedded player: interacting with a running project depends on the project; see the Snap<em>!</em> 12.4.6 report.</p></td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#keyboard-operation-trapping">2.1.2 No Keyboard Trap</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.1.2 (Web); 10.2.1.2 (Non-web document); 11.2.1.2 (Open Functionality Software); 11.2.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: Embedded player: on project pages, once keyboard focus is inside the player, Tab, Shift+Tab and Esc do not move it back to the page. Other pages have no keyboard trap.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#character-key-shortcuts">2.1.4 Character Key Shortcuts</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.1.4 (Web); 10.2.1.4 (Non-web document); 11.2.1.4.1 (Open Functionality Software); 11.2.1.4.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: The site defines no single-character keyboard shortcuts.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#time-limits-required-behaviors">2.2.1 Timing Adjustable</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.2.1 (Web); 10.2.2.1 (Non-web document); 11.2.2.1 (Open Functionality Software); 11.2.2.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The site sets no time limits.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#time-limits-pause">2.2.2 Pause, Stop, Hide</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.2.2 (Web); 10.2.2.2 (Non-web document); 11.2.2.2 (Open Functionality Software); 11.2.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: The home page slideshow changes slide about every 5 seconds and has no pause or stop control. It pauses only while the pointer is over it, and keeps moving while one of its controls has keyboard focus.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#seizure-does-not-violate">2.3.1 Three Flashes or Below Threshold</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.3.1 (Web); 10.2.3.1 (Non-web document); 11.2.3.1 (Open Functionality Software); 11.2.3.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: The site’s own content does not flash. Projects are user-generated and may flash when run; they do not start on their own.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-skip">2.4.1 Bypass Blocks</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.1 (Web); 10.2.4.1 (Non-web document) – Does not apply; 11.2.4.1 (Open Functionality Software) – Does not apply; 11.2.4.1 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software) – Does not apply to non-web software; 504.2 (Authoring Tool); 602.3 (Support Docs) – Does not apply to non-web docs</p></th><td>Web: Supports</td><td>Web: Every page has a “Skip to Main Content” link and navigation, main and footer landmarks.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-title">2.4.2 Page Titled</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.2 (Web); 10.2.4.2 (Non-web document); 11.2.4.2 (Open Functionality Software) - Does not apply; 11.2.4.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Every page has a title that names the page, or the project or collection and its author.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-focus-order">2.4.3 Focus Order</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.3 (Web); 10.2.4.3 (Non-web document); 11.2.4.3 (Open Functionality Software); 11.2.4.3 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td><p>Web: Focus order follows the visual order. Exceptions: when a confirmation or message dialog opens, focus stays on the control behind it and Tab continues through the page behind the dialog.</p><p>Embedded player: opening a project page moves focus into the player.</p></td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-refs">2.4.4 Link Purpose (In Context)</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.4 (Web); 10.2.4.4 (Non-web document); 11.2.4.4 (Open Functionality Software); 11.2.4.4 (Closed Software; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Link text, alone or together with its project or collection card, describes the purpose of each link.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#pointer-gestures">2.5.1 Pointer Gestures</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.5.1 (Web); 10.2.5.1 (Non-web document); 11.2.5.1 (Open Functionality Software); 11.2.5.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: No site function needs a multipoint or path-based gesture.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#pointer-cancellation">2.5.2 Pointer Cancellation</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.5.2 (Web); 10.2.5.2 (Non-web document); 11.2.5.2 (Open Functionality Software); 11.2.5.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: Site controls act on the up-event (click).</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#label-in-name">2.5.3 Label in Name</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.5.3 (Web); 10.2.5.3 (Non-web document); 11.2.5.3.1 (Open Functionality Software); 11.2.5.3.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: Accessible names of site controls contain their visible label text. The icon-only project controls (start, pause, stop, full screen) have accessible names in English only.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#motion-actuation">2.5.4 Motion Actuation</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.5.4 (Web); 10.2.5.4 (Non-web document); 11.2.5.4 (Open Functionality Software); 11.2.5.4 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Not Applicable</td><td>Web: No function is operated by device motion or user motion.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#meaning-doc-lang-id">3.1.1 Language of Page</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.1.1 (Web); 10.3.1.1 (Non-web document); 11.3.1.1.1 (Open Functionality Software); 11.3.1.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td><p>Web: Every site page sets its language from the selected interface language.</p><p>Embedded player: the document inside the player frame has no lang attribute.</p></td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#consistent-behavior-receive-focus">3.2.1 On Focus</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.2.1 (Web); 10.3.2.1 (Non-web document); 11.3.2.1 (Open Functionality Software); 11.3.2.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Moving focus does not cause a change of context.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#consistent-behavior-unpredictable-change">3.2.2 On Input</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.2.2 (Web); 10.3.2.2 (Non-web document); 11.3.2.2 (Open Functionality Software); 11.3.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Forms change context only when they are submitted.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#consistent-help">3.2.6 Consistent Help</a> (Level A 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: The Contact and Forum links are in the footer of every page, in the same place.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#minimize-error-identified">3.3.1 Error Identification</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.3.1 (Web); 10.3.3.1 (Non-web document); 11.3.3.1.1 (Open Functionality Software); 11.3.3.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: Errors from log in, sign up and other forms are described in text in a message dialog. The dialog is not announced to assistive technology (see 4.1.3) and the field in error is not identified programmatically.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#minimize-error-cues">3.3.2 Labels or Instructions</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.3.2 (Web); 10.3.3.2 (Non-web document); 11.3.3.2 (Open Functionality Software); 11.3.3.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Form fields have visible labels.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#redundant-entry">3.3.7 Redundant Entry</a> (Level A 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: No multi-step process asks for the same information twice. The sign up form asks for the email address and password twice on one page, as confirmation.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#ensure-compat-parses">4.1.1 Parsing</a> (Level A)</p><p>Applies to: WCAG 2.0 and 2.1 – Always answer ‘Supports’. WCAG 2.2 (obsolete and removed) – Does not apply.</p><p><strong>EN 301 549 Criteria: </strong>9.4.1.1 (Web); 10.4.1.1 (Non-web document); 11.4.1.1.1 (Open Functionality Software); 11.4.1.1.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Supports</td><td>For WCAG 2.0, 2.1, EN 301 549, and Revised 508 Standards, the September 2023 errata update indicates this criterion is always supported. See the <a href="https://www.w3.org/WAI/WCAG20/errata/">WCAG 2.0 Editorial Errata</a> and the <a href="https://www.w3.org/WAI/WCAG21/errata/">WCAG 2.1 Editorial Errata</a>.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#ensure-compat-rsv">4.1.2 Name, Role, Value</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.4.1.2 (Web); 10.4.1.2 (Non-web document); 11.4.1.2.1 (Open Functionality Software); 11.4.1.2.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td><p>Web: Standard links, buttons and form fields expose name, role and value. Exceptions: the links without an href attribute listed under 2.1.1 are not exposed as links; the site’s dialogs have no role, name or modal state; the control icons on the stand-alone embed view (/embed) have no name or role.</p><p>Embedded player: nothing is exposed.</p></td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="table-2-success-criteria-level-aa">Table 2: Success Criteria, Level AA</h3>
+<p><strong>Notes: </strong>Answers are for the Web component.</p>
+<div class="table-responsive" role="region" aria-labelledby="table-2-success-criteria-level-aa" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="table-2-success-criteria-level-aa">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-real-time-captions">1.2.4 Captions (Live)</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.4 (Web); 10.1.2.4 (Non-web document); 11.1.2.4 (Open Functionality Software); 11.1.2.4 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The site’s own pages contain no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-audio-desc-only">1.2.5 Audio Description (Prerecorded)</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.5 (Web); 10.1.2.5 (Non-web document); 11.1.2.5 (Open Functionality Software); 11.1.2.5 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The site’s own pages contain no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#orientation">1.3.4 Orientation</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.4 (Web); 10.1.3.4 (Non-web document); 11.1.3.4 (Open Functionality Software); 11.1.3.4 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: Pages work in portrait and landscape orientation.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#identify-input-purpose">1.3.5 Identify Input Purpose</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.5 (Web); 10.1.3.5 (Non-web document); 11.1.3.5.1 (Open Functionality Software); 11.1.3.5.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Does Not Support</td><td>Web: The log in, sign up, password and email forms do not set autocomplete attributes on their user name, email or password fields.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-contrast">1.4.3 Contrast (Minimum)</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.3 (Web); 10.1.4.3 (Non-web document); 11.1.4.3 (Open Functionality Software); 11.1.4.3 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: Site text meets 4.5:1 in automated checks, except the author link on the stand-alone embed view (/embed), which is 3.55:1. Content inside projects is user-generated.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-scale">1.4.4 Resize text</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.4 (Web); 10.1.4.4 (Non-web document); 11.1.4.4.1 (Open Functionality Software); 11.1.4.4.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Text scales with browser zoom to 200% and follows the browser’s default font size.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-text-presentation">1.4.5 Images of Text</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.5 (Web); 10.1.4.5 (Non-web document); 11.1.4.5.1 (Open Functionality Software); 11.1.4.5.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: The home page slideshow shows the slogans “Build your own blocks”, “low floor”, “wide walls” and “no ceiling” as images of text (each with a text alternative).</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#reflow">1.4.10 Reflow</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.10 (Web); 10.1.4.10 (Non-web document); 11.1.4.10 (Open Functionality Software); 11.1.4.10 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td><p>Web: Most pages reflow at 320 CSS pixels. Exceptions: the Mirrors, Offline and Versions pages scroll sideways because of long links; the site’s message dialogs have a minimum width of 500 pixels and are cut off; project and collection grids overflow by 4 pixels.</p><p>Embedded player: does not reflow.</p></td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#non-text-contrast">1.4.11 Non-text Contrast</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.11 (Web); 10.1.4.11 (Non-web document); 11.1.4.11 (Open Functionality Software); 11.1.4.11 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td>Web: Text field borders (#DEE2E6 on white) have 1.3:1 contrast, and the light blue focus ring on text fields, checkboxes and buttons has less than 3:1 contrast against white. Links (underline) and navigation items (white background) have focus indicators that meet 3:1.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#text-spacing">1.4.12 Text Spacing</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.12 (Web); 10.1.4.12 (Non-web document); 11.1.4.12 (Open Functionality Software); 11.1.4.12 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: No content or function is lost with the WCAG text spacing values. Long project titles are shortened with an ellipsis by design.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#content-on-hover-or-focus">1.4.13 Content on Hover or Focus</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.13 (Web); 10.1.4.13 (Non-web document); 11.1.4.13 (Open Functionality Software); 11.1.4.13 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td>Web: Tooltips on the project owner’s manage buttons appear on hover and on focus, but disappear when the pointer moves onto them and cannot be dismissed with Esc.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-mult-loc">2.4.5 Multiple Ways</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.5 (Web); 10.2.4.5 (Non-web document) – Does not apply; 11.2.4.5 (Open Functionality Software) – Does not apply; 11.2.4.5 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software) – Does not apply to non-web software; 504.2 (Authoring Tool); 602.3 (Support Docs) – Does not apply to non-web docs</p></th><td>Web: Supports</td><td>Web: Pages can be reached through the navigation menu, site search and the listing pages.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-descriptive">2.4.6 Headings and Labels</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.6 (Web); 10.2.4.6 (Non-web document); 11.2.4.6 (Open Functionality Software); 11.2.4.6 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Headings and form labels describe their topic or purpose.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-focus-visible">2.4.7 Focus Visible</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.7 (Web); 10.2.4.7 (Non-web document); 11.2.4.7 (Open Functionality Software); 11.2.4.7 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Every focusable control shows a visible focus indicator.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum">2.4.11 Focus Not Obscured (Minimum)</a> (Level AA 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: The fixed navigation bar never fully covers the focused control (70 controls checked).</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#dragging-movements">2.5.7 Dragging Movements</a> (Level AA 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: No site function needs dragging.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">2.5.8 Target Size (Minimum)</a> (Level AA 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td>Web: Site controls are at least 24×24 CSS pixels or have enough spacing, except the collection owner’s remove and set-thumbnail icons (14×21).</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#meaning-other-lang-id">3.1.2 Language of Parts</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.1.2 (Web); 10.3.1.2 (Non-web document); 11.3.1.2 (Open Functionality Software) – Does not apply; 11.3.1.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: Interface text that has not been translated falls back to English without a lang attribute. Language names in the language menu and user-written text are not marked with their language.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#consistent-behavior-consistent-locations">3.2.3 Consistent Navigation</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.2.3 (Web); 10.3.2.3 (Non-web document) – Does not apply; 11.3.2.3 (Open Functionality Software) – Does not apply; 11.3.2.3 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software) – Does not apply to non-web software; 504.2 (Authoring Tool); 602.3 (Support Docs) – Does not apply to non-web docs</p></th><td>Web: Supports</td><td>Web: The navigation bar and footer are the same, in the same order, on every page.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#consistent-behavior-consistent-functionality">3.2.4 Consistent Identification</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.2.4 (Web); 10.3.2.4 (Non-web document) – Does not apply; 11.3.2.4 (Open Functionality Software) – Does not apply; 11.3.2.4 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software) – Does not apply to non-web software; 504.2 (Authoring Tool); 602.3 (Support Docs) – Does not apply to non-web docs</p></th><td>Web: Supports</td><td>Web: Controls with the same function are labeled the same across pages.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#minimize-error-suggestions">3.3.3 Error Suggestion</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.3.3 (Web); 10.3.3.3 (Non-web document); 11.3.3.3 (Open Functionality Software); 11.3.3.3 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Error messages say what to correct (for example “Please make sure that you have entered your password twice, and that both passwords match”).</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#minimize-error-reversible">3.3.4 Error Prevention (Legal, Financial, Data)</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.3.4 (Web); 10.3.3.4 (Non-web document); 11.3.3.4 (Open Functionality Software); 11.3.3.4 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: Deleting or publishing a project, and other actions that use the site’s confirmation dialog, ask for confirmation when the button is activated with a pointer or the Space key. When the same button is activated with the Enter key, the dialog is accepted at once, so the action, including deleting a project, is carried out without confirmation.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum">3.3.8 Accessible Authentication (Minimum)</a> (Level AA 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: Log in uses standard user name and password fields that accept paste and password managers. There is no CAPTCHA or other cognitive test.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#status-messages">4.1.3 Status Messages</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.4.1.3 (Web); 10.4.1.3 (Non-web document); 11.4.1.3 (Open Functionality Software); 11.4.1.3 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td>Web: The maintenance banner is marked as a status message. Messages shown in the site’s dialogs after an action are not announced to assistive technology.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="table-3-success-criteria-level-aaa">Table 3: Success Criteria, Level AAA</h3>
+<p><strong>Notes: </strong>Level AAA was not evaluated. The table is left out.</p>
+<h2 id="revised-section-508-report">Revised Section 508 Report</h2>
+<p><strong>Notes: </strong>The site is web content. Chapter 4 (Hardware) does not apply.</p>
+<h3 id="chapter-3-functional-performance-criteria-fpc">Chapter 3: Functional Performance Criteria (FPC)</h3>
+<p><strong>Notes: </strong>Ratings follow from the WCAG results. No testing with assistive technology was done.</p>
+<div class="table-responsive" role="region" aria-labelledby="chapter-3-functional-performance-criteria-fpc" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="chapter-3-functional-performance-criteria-fpc">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">302.1 Without Vision</th><td>Partially Supports</td><td>Site pages use semantic HTML with headings, landmarks, labels and text alternatives. Exceptions: Log Out, the language menu and the other links listed under 2.1.1 cannot be reached from the keyboard; the site’s dialogs are not announced; embedded projects cannot be used without vision.</td></tr>
+<tr><th scope="row">302.2 With Limited Vision</th><td>Partially Supports</td><td>Pages scale with browser zoom, follow the browser font size and work in forced-colors mode. Exceptions: text field borders and some focus rings have low contrast, a few pages and the dialogs do not reflow at 320 CSS pixels, and the embedded player does not reflow.</td></tr>
+<tr><th scope="row">302.3 Without Perception of Color</th><td>Supports</td><td>Color is not the only way information is conveyed.</td></tr>
+<tr><th scope="row">302.4 Without Hearing</th><td>Supports</td><td>No site function needs hearing.</td></tr>
+<tr><th scope="row">302.5 With Limited Hearing</th><td>Supports</td><td>No site function needs hearing.</td></tr>
+<tr><th scope="row">302.6 Without Speech</th><td>Supports</td><td>No site function needs speech.</td></tr>
+<tr><th scope="row">302.7 With Limited Manipulation</th><td>Partially Supports</td><td>Most functions work from the keyboard. Log Out, the language menu and the other links listed under 2.1.1 need a pointer, and keyboard focus cannot leave the embedded player.</td></tr>
+<tr><th scope="row">302.8 With Limited Reach and Strength</th><td>Supports</td><td>No site function needs reach or strength beyond standard keyboard or pointer use.</td></tr>
+<tr><th scope="row">302.9 With Limited Language, Cognitive, and Learning Abilities</th><td>Partially Supports</td><td>Navigation, layout and labels are consistent, and the interface is offered in 12 languages. The home page slideshow moves without a pause control, some translations are incomplete, and one confirmation step can be skipped by accident (see 3.3.4).</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="chapter-4-hardware">Chapter 4: Hardware</h3>
+<p><strong>Notes: </strong>Not Applicable. The site is software and has no hardware. The table is left out.</p>
+<h3 id="chapter-5-software">Chapter 5: Software</h3>
+<p><strong>Notes: </strong>The site is a web application and not an authoring tool. Because it does not meet all WCAG 2.0 Level A and AA criteria, 502 is reported. The answers for 502.3 are based on the HTML the site produces; they were not tested with assistive technology.</p>
+<div class="table-responsive" role="region" aria-labelledby="chapter-5-software" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="chapter-5-software">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">501.1 Scope – Incorporation of WCAG 2.0 AA</th><td>See WCAG 2.x section</td><td>See information in WCAG 2.x section</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>502 Interoperability with Assistive Technology</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">502.2.1 User Control of Accessibility Features</th><td>Not Applicable</td><td>Applies to platform software.</td></tr>
+<tr><th scope="row">502.2.2 No Disruption of Accessibility Features</th><td>Supports</td><td>The site does not disrupt platform or browser accessibility features.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>502.3 Accessibility Services</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">502.3.1 Object Information</th><td>Partially Supports</td><td>Standard HTML controls expose role, state, name and description. Exceptions: links without an href attribute, the site’s dialogs, the control icons on the stand-alone embed view, and the embedded player (see 4.1.2).</td></tr>
+<tr><th scope="row">502.3.2 Modification of Object Information</th><td>Supports</td><td>Standard HTML elements, exposed to assistive technology by the browser.</td></tr>
+<tr><th scope="row">502.3.3 Row, Column, and Headers</th><td>Supports</td><td>The data tables on the site (Requirements page) are standard HTML tables with header cells.</td></tr>
+<tr><th scope="row">502.3.4 Values</th><td>Supports</td><td>Standard HTML elements, exposed to assistive technology by the browser.</td></tr>
+<tr><th scope="row">502.3.5 Modification of Values</th><td>Supports</td><td>Standard HTML elements, exposed to assistive technology by the browser.</td></tr>
+<tr><th scope="row">502.3.6 Label Relationships</th><td>Supports</td><td>Form fields are associated with their labels.</td></tr>
+<tr><th scope="row">502.3.7 Hierarchical Relationships</th><td>Supports</td><td>Standard HTML elements, exposed to assistive technology by the browser.</td></tr>
+<tr><th scope="row">502.3.8 Text</th><td>Supports</td><td>Site text is HTML text. Text inside the embedded player is not exposed.</td></tr>
+<tr><th scope="row">502.3.9 Modification of Text</th><td>Supports</td><td>Standard HTML elements, exposed to assistive technology by the browser.</td></tr>
+<tr><th scope="row">502.3.10 List of Actions</th><td>Partially Supports</td><td>Standard controls expose their actions. Links without an href attribute are not exposed as actionable.</td></tr>
+<tr><th scope="row">502.3.11 Actions on Objects</th><td>Partially Supports</td><td>Standard controls can be activated by assistive technology. Links without an href attribute cannot be reached with the keyboard.</td></tr>
+<tr><th scope="row">502.3.12 Focus Cursor</th><td>Supports</td><td>Focus and text insertion point are exposed by the browser.</td></tr>
+<tr><th scope="row">502.3.13 Modification of Focus Cursor</th><td>Supports</td><td>Standard HTML elements, exposed to assistive technology by the browser.</td></tr>
+<tr><th scope="row">502.3.14 Event Notification</th><td>Partially Supports</td><td>The site’s dialogs and the messages shown in them are not announced when they open (see 4.1.3).</td></tr>
+<tr><th scope="row">502.4 Platform Accessibility Features</th><td>Not Applicable</td><td>Applies to platforms and platform software.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>503 Applications</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">503.2 User Preferences</th><td>Not Applicable</td><td>Web applications are excepted from 503.2.</td></tr>
+<tr><th scope="row">503.3 Alternative User Interfaces</th><td>Not Applicable</td><td>The site does not provide an alternative user interface that functions as assistive technology.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>503.4 User Controls for Captions and Audio Description</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">503.4.1 Caption Controls</th><td>Not Applicable</td><td>The site has no video player controls.</td></tr>
+<tr><th scope="row">503.4.2 Audio Description Controls</th><td>Not Applicable</td><td>The site has no video player controls.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>504 Authoring Tools</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">504.2 Content Creation or Editing (if not authoring tool, enter &quot;not applicable&quot;)</th><td>Not Applicable</td><td>Not an authoring tool. Projects are created in the Snap<em>!</em> programming environment, which has its own report.</td></tr>
+<tr><th scope="row">504.2.1 Preservation of Information Provided for Accessibility in Format Conversion</th><td>Not Applicable</td><td>Not an authoring tool.</td></tr>
+<tr><th scope="row">504.2.2 PDF Export</th><td>Not Applicable</td><td>Not an authoring tool.</td></tr>
+<tr><th scope="row">504.3 Prompts</th><td>Not Applicable</td><td>Not an authoring tool.</td></tr>
+<tr><th scope="row">504.4 Templates</th><td>Not Applicable</td><td>Not an authoring tool.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="chapter-6-support-documentation-and-services">Chapter 6: Support Documentation and Services</h3>
+<p><strong>Notes: </strong>The site has no documentation of its own beyond its information pages. Its footer links to the PDF Snap<em>!</em> Reference Manual, which documents the programming environment.</p>
+<div class="table-responsive" role="region" aria-labelledby="chapter-6-support-documentation-and-services" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="chapter-6-support-documentation-and-services">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr class="vpat-heading-row"><th scope="row"><strong>601.1 Scope</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>602 Support Documentation</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">602.2 Accessibility and Compatibility Features</th><td>Does Not Support</td><td>The site does not document its accessibility and compatibility features. The “Accessibility” link in the footer leads to a UC Berkeley form for reporting accessibility problems.</td></tr>
+<tr><th scope="row">602.3 Electronic Support Documentation</th><td>Partially Supports</td><td>The site’s information pages are HTML and share the WCAG results above. The Reference Manual linked from the footer is an untagged PDF.</td></tr>
+<tr><th scope="row">602.4 Alternate Formats for Non-Electronic Support Documentation</th><td>Not Applicable</td><td>There is no non-electronic documentation.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>603 Support Services</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">603.2 Information on Accessibility and Compatibility Features</th><td>Supports</td><td>Questions about accessibility are answered through the contact email address and the community forum, and problems can be reported through the “Accessibility” link in the footer.</td></tr>
+<tr><th scope="row">603.3 Accommodation of Communication Needs</th><td>Supports</td><td>Support is given in writing, by email and on the forum, and does not depend on voice calls.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="en-301-549-report">EN 301 549 Report</h2>
+<p><strong>Notes: </strong>The site is web content. The requirements of Clause 9 are reported in the WCAG 2.x Report. Clauses 6, 7, 8 and 13 do not apply and their tables are left out.</p>
+<h3 id="clause-4-functional-performance-statements-fps">Clause 4: Functional Performance Statements (FPS)</h3>
+<p><strong>Notes: </strong>Ratings follow from the WCAG results. No testing with assistive technology was done.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-4-functional-performance-statements-fps" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-4-functional-performance-statements-fps">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">4.2.1 Usage without vision</th><td>Partially Supports</td><td>Site pages use semantic HTML with headings, landmarks, labels and text alternatives. Exceptions: Log Out, the language menu and the other links listed under 2.1.1 cannot be reached from the keyboard; the site’s dialogs are not announced; embedded projects cannot be used without vision.</td></tr>
+<tr><th scope="row">4.2.2 Usage with limited vision</th><td>Partially Supports</td><td>Pages scale with browser zoom, follow the browser font size and work in forced-colors mode. Exceptions: text field borders and some focus rings have low contrast, a few pages and the dialogs do not reflow at 320 CSS pixels, and the embedded player does not reflow.</td></tr>
+<tr><th scope="row">4.2.3 Usage without perception of colour</th><td>Supports</td><td>Color is not the only way information is conveyed.</td></tr>
+<tr><th scope="row">4.2.4 Usage without hearing</th><td>Supports</td><td>No site function needs hearing.</td></tr>
+<tr><th scope="row">4.2.5 Usage with limited hearing</th><td>Supports</td><td>No site function needs hearing.</td></tr>
+<tr><th scope="row">4.2.6 Usage with no or limited vocal capability</th><td>Supports</td><td>No site function needs speech.</td></tr>
+<tr><th scope="row">4.2.7 Usage with limited manipulation or strength</th><td>Partially Supports</td><td>Most functions work from the keyboard. Log Out, the language menu and the other links listed under 2.1.1 need a pointer, and keyboard focus cannot leave the embedded player.</td></tr>
+<tr><th scope="row">4.2.8 Usage with limited reach</th><td>Not Applicable</td><td>The site is software with no physical controls.</td></tr>
+<tr><th scope="row">4.2.9 Minimize photosensitive seizure triggers</th><td>Partially Supports</td><td>The site’s own content does not flash. Projects are user-generated and may flash when run; they do not start on their own.</td></tr>
+<tr><th scope="row">4.2.10 Usage with limited cognition, language or learning</th><td>Partially Supports</td><td>Navigation, layout and labels are consistent, and the interface is offered in 12 languages. The home page slideshow moves without a pause control, some translations are incomplete, and one confirmation step can be skipped by accident (see 3.3.4).</td></tr>
+<tr><th scope="row">4.2.11 Privacy</th><td>Supports</td><td>The site has no accessibility features that affect privacy. Password entry is masked.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-5-generic-requirements">Clause 5: Generic Requirements</h3>
+<p><strong>Notes: </strong>The site has no closed functionality, biometrics or hardware.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-5-generic-requirements" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-5-generic-requirements">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">5.1 Closed functionality (5.1.2 through 5.1.7)</th><td>Not Applicable</td><td>The site has no closed functionality.</td></tr>
+<tr><th scope="row">5.2 Activation of accessibility features</th><td>Not Applicable</td><td>The site has no documented accessibility features that need activating.</td></tr>
+<tr><th scope="row">5.3 Biometrics</th><td>Not Applicable</td><td>The site does not use biometrics.</td></tr>
+<tr><th scope="row">5.4 Preservation of accessibility information during conversion</th><td>Not Applicable</td><td>The site does not convert information or communication between formats.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>5.5 Operable parts</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">5.5.1 Means of operation</th><td>Not Applicable</td><td>The site has no physical operable parts.</td></tr>
+<tr><th scope="row">5.5.2 Operable parts discernibility</th><td>Not Applicable</td><td>The site has no physical operable parts.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>5.6 Locking or toggle controls</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">5.6.1 Tactile or auditory status</th><td>Not Applicable</td><td>The site has no physical locking or toggle controls.</td></tr>
+<tr><th scope="row">5.6.2 Visual status</th><td>Not Applicable</td><td>The site has no physical locking or toggle controls.</td></tr>
+<tr><th scope="row">5.7 Key repeat</th><td>Not Applicable</td><td>Key repeat is controlled by the platform.</td></tr>
+<tr><th scope="row">5.8 Double-strike key acceptance</th><td>Not Applicable</td><td>The site does not provide a keyboard or keypad.</td></tr>
+<tr><th scope="row">5.9 Simultaneous user actions</th><td>Supports</td><td>No site function needs simultaneous key presses or pointer contacts.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-6-ict-with-two-way-voice-communication">Clause 6: ICT with Two-Way Voice Communication</h3>
+<p><strong>Notes: </strong>Not Applicable. The site does not provide two-way voice communication. The table is left out.</p>
+<h3 id="clause-7-ict-with-video-capabilities">Clause 7: ICT with Video Capabilities</h3>
+<p><strong>Notes: </strong>Not Applicable. The site’s own pages do not play video. The table is left out.</p>
+<h3 id="clause-8-hardware">Clause 8: Hardware</h3>
+<p><strong>Notes: </strong>Not Applicable. The site is software and has no hardware. The table is left out.</p>
+<h3 id="clause-9-web-see-wcag-2-x-report">Clause 9: Web (see WCAG 2.x Report)</h3>
+<p><strong>Notes: </strong>See the WCAG 2.x Report.</p>
+<h3 id="clause-10-non-web-documents">Clause 10: Non-Web Documents</h3>
+<p><strong>Notes: </strong>The site is not a non-web document.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-10-non-web-documents" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-10-non-web-documents">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr class="vpat-heading-row"><th scope="row"><strong>10.0 General (informative)</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">10.1.1.1 through 10.4.1.3</th><td>Not Applicable</td><td>The site is not a non-web document.</td></tr>
+<tr><th scope="row">10.5 Caption positioning</th><td>Not Applicable</td><td>The site is not a non-web document.</td></tr>
+<tr><th scope="row">10.6 Audio description timing</th><td>Not Applicable</td><td>The site is not a non-web document.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-11-software">Clause 11: Software</h3>
+<p><strong>Notes: </strong>The site is web content, so clauses 11.1 through 11.4 are answered by the Web answers in the WCAG 2.x Report, and 11.5 (which applies to non-web software) is not applicable. The site is not an authoring tool.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-11-software" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-11-software">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.0 General (informative)</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">11.1.1.1 through 11.4.1.3</th><td>See WCAG 2.x section</td><td>See information in WCAG 2.x section</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.5 Interoperability with assistive technology</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.5.1 Closed functionality</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.5.2 Accessibility services</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">11.5.2.1 Platform accessibility service support for software that provides a user interface</th><td>See 11.5.2.5 through 11.5.2.17</td><td>See information in 11.5.2.5 through 11.5.2.17</td></tr>
+<tr><th scope="row">11.5.2.2 Platform accessibility service support for assistive technologies</th><td>See 11.5.2.5 through 11.5.2.17</td><td>See information in 11.5.2.5 through 11.5.2.17</td></tr>
+<tr><th scope="row">11.5.2.3 through 11.5.2.17</th><td>Not Applicable</td><td>Clause 11.5 applies to non-web software. For this website, see 4.1.2 Name, Role, Value in the WCAG 2.x Report and 502.3 in the Section 508 report.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.6 Documented accessibility usage</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">11.6.1 User control of accessibility features</th><td>Not Applicable</td><td>Applies to platform software.</td></tr>
+<tr><th scope="row">11.6.2 No disruption of accessibility features</th><td>Supports</td><td>The site does not disrupt platform or browser accessibility features.</td></tr>
+<tr><th scope="row">11.7 User preferences</th><td>Supports</td><td>Pages follow the browser’s font size, zoom and forced-colors settings. The site has no dark color scheme.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.8 Authoring tools</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.8.1 Content technology</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">11.8.2 Accessible content creation</th><td>Not Applicable</td><td>Not an authoring tool.</td></tr>
+<tr><th scope="row">11.8.3 Preservation of accessibility information in transformations</th><td>Not Applicable</td><td>Not an authoring tool.</td></tr>
+<tr><th scope="row">11.8.4 Repair assistance</th><td>Not Applicable</td><td>Not an authoring tool.</td></tr>
+<tr><th scope="row">11.8.5 Templates</th><td>Not Applicable</td><td>Not an authoring tool.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-12-documentation-and-support-services">Clause 12: Documentation and Support Services</h3>
+<p><strong>Notes: </strong>See the notes for Section 508 Chapter 6.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-12-documentation-and-support-services" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-12-documentation-and-support-services">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr class="vpat-heading-row"><th scope="row"><strong>12.1 Product documentation</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">12.1.1 Accessibility and compatibility features</th><td>Does Not Support</td><td>The site does not document its accessibility and compatibility features.</td></tr>
+<tr><th scope="row">12.1.2 Accessible documentation</th><td>Partially Supports</td><td>The site’s information pages are HTML and share the WCAG results above. The Reference Manual linked from the footer is an untagged PDF.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>12.2 Support Services</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">12.2.2 Information on accessibility and compatibility features</th><td>Supports</td><td>Questions about accessibility are answered through the contact email address and the community forum.</td></tr>
+<tr><th scope="row">12.2.3 Effective communication</th><td>Supports</td><td>Support is given in writing, by email and on the forum.</td></tr>
+<tr><th scope="row">12.2.4 Accessible documentation</th><td>Partially Supports</td><td>Support refers users to the same pages and manual (see 12.1.2).</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-13-ict-providing-relay-or-emergency-service-access">Clause 13: ICT Providing Relay or Emergency Service Access</h3>
+<p><strong>Notes: </strong>Not Applicable. The site does not provide relay or emergency service access. The table is left out.</p>
+<h2 id="legal-disclaimer-snap">Legal Disclaimer (Snap<em>!</em>)</h2>
+<p>This report describes the product version named above as evaluated on the report date. It is provided for information only, is not a certification or warranty, and may be revised as the product changes.</p>
+<p>“Voluntary Product Accessibility Template” and “VPAT” are registered service marks of the Information Technology Industry Council (ITI).</p>
+{% endcapture %}
+{% include section.html %}

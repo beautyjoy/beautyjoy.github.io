@@ -1,0 +1,103 @@
+---
+layout: page
+title: Accessibility
+---
+{% capture section_content %}
+<p>Last updated: <time datetime="2026-12-31">December 31, 2026</time></p>
+
+{% comment %}
+  TODO (Michael): replace the prompts below with your own writing. The headings
+  are suggestions. The facts in the prompts come from the three reports.
+{% endcomment %}
+<h2 id="our-approach">Our Approach to Accessibility</h2>
+<ul>
+  <li>Why accessibility matters to BJC, and who the course is for</li>
+  <li>The standard you aim for (the reports measure WCAG 2.2 Level A and AA, Section 508 and EN 301 549)</li>
+  <li>Who is responsible for accessibility at BJC and at Snap<em>!</em></li>
+</ul>
+
+<h3 id="what-works">What Works Today</h3>
+<ul>
+  <li>Lab pages: headings, landmarks, skip link, and alt text that gives Snap<em>!</em> scripts as text</li>
+  <li>Navigation, search and self-check questions work from the keyboard</li>
+  <li>Automated accessibility tests run on every change to the curriculum and to this site</li>
+  <li>Snap<em>!</em>: keyboard editor for scripts, magnification, block zoom, light and dark themes</li>
+</ul>
+
+<h3 id="known-limitations">Known Limitations</h3>
+<ul>
+  <li>Snap<em>!</em> draws its interface on a canvas, so screen readers, braille displays and speech recognition cannot use it</li>
+  <li>Parts of Snap<em>!</em> need a pointer: main menus, tabs, sprite area, paint editor</li>
+  <li>Curriculum: click-to-play animations, looping animations without a pause control, untagged PDF handouts</li>
+  <li>Not yet tested with screen readers or with users with disabilities</li>
+</ul>
+
+<h3 id="for-teachers">For Teachers and Schools</h3>
+<ul>
+  <li>What a student who cannot use Snap<em>!</em> can and cannot do in the course</li>
+  <li>Accommodations or alternatives you recommend, and whom to ask for help</li>
+  <li>Which reports a district should read together (the curriculum report and the Snap<em>!</em> report)</li>
+</ul>
+
+<h3 id="what-is-next">What We Are Working On</h3>
+<ul>
+  <li>Snap<em>!</em> accessibility work, and any timeline you want to commit to</li>
+  <li>Planned fixes to the curriculum website and the Snap<em>!</em> community site</li>
+  <li>How people can take part or give feedback</li>
+</ul>
+{% endcapture %}
+{% include section.html %}
+
+{% capture section_content %}
+<h2 id="conformance-reports">Accessibility Conformance Reports</h2>
+<p>
+  Each report uses the VPAT<sup>®</sup> 2.5Rev International Edition, which covers
+  WCAG 2.x, Revised Section 508 and EN 301 549.
+</p>
+<div class="table-responsive" role="region" aria-labelledby="conformance-reports" tabindex="0">
+<table class="table table-striped table-bordered" aria-labelledby="conformance-reports">
+  <thead>
+    <tr>
+      <th scope="col">Tool</th>
+      <th scope="col">Report Date</th>
+      <th scope="col">Report</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Snap<em>!</em> 12.4.6 (programming environment)</th>
+      <td>December 31, 2026</td>
+      <td>
+        <a href="{{ site.baseurl }}/accessibility/snap/">Snap<em>!</em> report (HTML)</a><br>
+        <a href="{{ site.baseurl }}/documents/accessibility/snap-vpat-2.5rev-int.pdf">Snap<em>!</em> report (PDF)</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Snap<em>!</em> Community Site</th>
+      <td>December 31, 2026</td>
+      <td>
+        <a href="{{ site.baseurl }}/accessibility/snap-community-site/">Community Site report (HTML)</a><br>
+        <a href="{{ site.baseurl }}/documents/accessibility/snap-community-site-vpat-2.5rev-int.pdf">Community Site report (PDF)</a>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">BJC Curriculum Website</th>
+      <td>December 31, 2026</td>
+      <td>
+        <a href="{{ site.baseurl }}/accessibility/bjc-curriculum/">BJC curriculum report (HTML)</a><br>
+        <a href="{{ site.baseurl }}/documents/accessibility/bjc-curriculum-vpat-2.5rev-int.pdf">BJC curriculum report (PDF)</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+{% include accessibility-disclosure.html %}
+
+<h2 id="report-a-problem">Report a Problem</h2>
+<ul>
+  <li>BJC: <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+  <li>Snap<em>!</em>: <a href="mailto:contact@snap.berkeley.edu">contact@snap.berkeley.edu</a></li>
+  <li><a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue">Report a web accessibility issue to UC Berkeley</a></li>
+</ul>
+{% endcapture %}
+{% include section.html %}
