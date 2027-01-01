@@ -60,6 +60,6 @@ Each report uses the VPAT® 2.5Rev International Edition, which covers WCAG 2.x,
 
 ## Report a Problem
 
-- BJC: [{{ site.email }}](mailto:{{ site.email }})
+- BJC: [BJC contact form]({{ site.baseurl }}/contact/) or [{{ site.email }}](mailto:{{ site.email }})
 - Snap*!*: [contact@snap.berkeley.edu](mailto:contact@snap.berkeley.edu)
 - [Report a web accessibility issue to UC Berkeley](https://dap.berkeley.edu/get-help/report-web-accessibility-issue)
