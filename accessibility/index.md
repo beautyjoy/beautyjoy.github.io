@@ -52,7 +52,7 @@ Each report uses the VPAT® 2.5Rev International Edition, which covers WCAG 2.x,
 - **Snap*!* Community Site**, December 31, 2026
   - [Community Site report (HTML)]({{ site.baseurl }}/accessibility/snap-community-site/)
   - [Community Site report (PDF)]({{ site.baseurl }}/documents/accessibility/snap-community-site-vpat-2.5rev-int.pdf)
-- **BJC CSP Curriculum Website**, December 31, 2026
+- **BJC CSP Curriculum Website**, January 1, 2027
   - [BJC CSP curriculum report (HTML)]({{ site.baseurl }}/accessibility/bjc-curriculum/)
   - [BJC CSP curriculum report (PDF)]({{ site.baseurl }}/documents/accessibility/bjc-curriculum-vpat-2.5rev-int.pdf)
 
