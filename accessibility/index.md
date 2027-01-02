@@ -3,7 +3,7 @@ layout: single-section-page
 title: Accessibility
 ---
 
-Last updated: December 31, 2026
+Last updated: January 1, 2027
 
 {% comment %}
   TODO (Michael): replace the prompts below with your own writing. The headings
