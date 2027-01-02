@@ -46,10 +46,10 @@ Last updated: January 1, 2027
 
 Each report uses the VPAT® 2.5Rev International Edition, which covers WCAG 2.x, Revised Section 508 and EN 301 549.
 
-- **Snap*!* 12.4.6 (programming environment)**, December 31, 2026
+- **Snap*!* 12.4.6 (programming environment)**, January 1, 2027
   - [Snap*!* report (HTML)]({{ site.baseurl }}/accessibility/snap/)
   - [Snap*!* report (PDF)]({{ site.baseurl }}/documents/accessibility/snap-vpat-2.5rev-int.pdf)
-- **Snap*!* Community Site**, December 31, 2026
+- **Snap*!* Community Site**, January 1, 2027
   - [Community Site report (HTML)]({{ site.baseurl }}/accessibility/snap-community-site/)
   - [Community Site report (PDF)]({{ site.baseurl }}/documents/accessibility/snap-community-site-vpat-2.5rev-int.pdf)
 - **BJC CSP Curriculum Website**, January 1, 2027
