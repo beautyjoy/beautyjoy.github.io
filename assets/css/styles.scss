@@ -931,3 +931,17 @@ footer {
   max-width: 100%;
   overflow-x: auto;
 }
+
+// Conformance report tables (/accessibility/...): long text in three columns,
+// so keep a readable width and let the wrapper scroll on small screens.
+.vpat-table {
+  min-width: 640px;
+  table-layout: fixed;
+  overflow-wrap: break-word;
+
+  th[scope="row"] { font-weight: normal; }
+  th:first-child { width: 40%; }
+  th:nth-child(2) { width: 18%; }
+  th p, td p { margin-bottom: 4px; }
+  .vpat-heading-row > * { background-color: $background-dark; }
+}

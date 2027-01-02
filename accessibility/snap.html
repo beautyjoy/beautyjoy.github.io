@@ -1,0 +1,451 @@
+---
+layout: page
+title: "Snap<em>!</em> 12.4.6: Accessibility Conformance Report"
+head_title: "Snap! 12.4.6: Accessibility Conformance Report"
+permalink: /accessibility/snap/
+---
+{% comment %}
+  Generated from the same source as the PDF. Do not edit by hand: change the
+  report source and run its html/build-site.js again.
+{% endcomment %}
+{% capture section_content %}
+<p>
+  <a href="{{ site.baseurl }}/accessibility/">All accessibility reports</a> |
+  <a href="{{ site.baseurl }}/documents/accessibility/snap-vpat-2.5rev-int.pdf">This report as a PDF</a>
+</p>
+{% include accessibility-disclosure.html %}
+<nav aria-labelledby="report-contents">
+<h2 id="report-contents">Contents</h2>
+<ul>
+<li><a href="#product-description">Product Description</a></li>
+<li><a href="#contact-information">Contact Information</a></li>
+<li><a href="#notes">Notes</a></li>
+<li><a href="#evaluation-methods-used">Evaluation Methods Used</a></li>
+<li><a href="#applicable-standards-guidelines">Applicable Standards/Guidelines</a></li>
+<li><a href="#terms">Terms</a></li>
+<li><a href="#wcag-2-x-report">WCAG 2.x Report</a>
+<ul>
+<li><a href="#table-1-success-criteria-level-a">Table 1: Success Criteria, Level A</a></li>
+<li><a href="#table-2-success-criteria-level-aa">Table 2: Success Criteria, Level AA</a></li>
+<li><a href="#table-3-success-criteria-level-aaa">Table 3: Success Criteria, Level AAA</a></li>
+</ul></li>
+<li><a href="#revised-section-508-report">Revised Section 508 Report</a>
+<ul>
+<li><a href="#chapter-3-functional-performance-criteria-fpc">Chapter 3: Functional Performance Criteria (FPC)</a></li>
+<li><a href="#chapter-4-hardware">Chapter 4: Hardware</a></li>
+<li><a href="#chapter-5-software">Chapter 5: Software</a></li>
+<li><a href="#chapter-6-support-documentation-and-services">Chapter 6: Support Documentation and Services</a></li>
+</ul></li>
+<li><a href="#en-301-549-report">EN 301 549 Report</a>
+<ul>
+<li><a href="#clause-4-functional-performance-statements-fps">Clause 4: Functional Performance Statements (FPS)</a></li>
+<li><a href="#clause-5-generic-requirements">Clause 5: Generic Requirements</a></li>
+<li><a href="#clause-6-ict-with-two-way-voice-communication">Clause 6: ICT with Two-Way Voice Communication</a></li>
+<li><a href="#clause-7-ict-with-video-capabilities">Clause 7: ICT with Video Capabilities</a></li>
+<li><a href="#clause-8-hardware">Clause 8: Hardware</a></li>
+<li><a href="#clause-9-web-see-wcag-2-x-report">Clause 9: Web (see WCAG 2.x Report)</a></li>
+<li><a href="#clause-10-non-web-documents">Clause 10: Non-Web Documents</a></li>
+<li><a href="#clause-11-software">Clause 11: Software</a></li>
+<li><a href="#clause-12-documentation-and-support-services">Clause 12: Documentation and Support Services</a></li>
+<li><a href="#clause-13-ict-providing-relay-or-emergency-service-access">Clause 13: ICT Providing Relay or Emergency Service Access</a></li>
+</ul></li>
+<li><a href="#legal-disclaimer-snap">Legal Disclaimer (Snap<em>!</em>)</a></li>
+</ul>
+</nav>
+<p><strong>International Edition</strong></p>
+<p><strong>(Based on VPAT® Version 2.5Rev)</strong></p>
+<p><strong>Name of Product/Version: </strong>Snap<em>!</em> 12.4.6</p>
+<p><strong>Report Date: </strong>January 1, 2027</p>
+<h2 id="product-description">Product Description</h2>
+<p>Snap<em>!</em> is a free, open-source, blocks-based programming language and development environment that runs in a web browser. Users build programs by assembling graphical blocks into scripts and run them on a stage in the same window. This report covers the Snap<em>!</em> programming environment (the editor and its built-in project player) at <a href="https://snap.berkeley.edu/snap/">https://snap.berkeley.edu/snap/</a>. Snap<em>!</em> is brought to you by UC Berkeley and SAP.</p>
+<h2 id="contact-information">Contact Information</h2>
+<ul>
+<li>Email: <a href="mailto:contact@snap.berkeley.edu">contact@snap.berkeley.edu</a>
+</li>
+<li>Forum: <a href="https://forum.snap.berkeley.edu">https://forum.snap.berkeley.edu</a>
+</li>
+<li>Website: <a href="https://snap.berkeley.edu">https://snap.berkeley.edu</a>
+</li></ul>
+<h2 id="notes">Notes</h2>
+<p>Version. This report describes Snap<em>!</em> 12.4.6, the release in use at snap.berkeley.edu/snap on the report date. Source code: <a href="https://github.com/jmoenig/Snap">https://github.com/jmoenig/Snap</a>, master branch as of December 17, 2026.</p>
+<p>Scope. The Snap<em>!</em> community website (accounts, project sharing and information pages) has its own report, “Snap<em>!</em> Community Site”. Projects written by users are user-generated content and are not evaluated here.</p>
+<p>Summary of current limitations:</p>
+<ul>
+<li>Snap<em>!</em> draws its whole interface (block palette, scripts, stage, menus and dialogs) on one HTML canvas element. None of it is exposed to assistive technology. Screen readers, braille displays and speech-recognition software cannot read or operate Snap<em>!</em>.
+</li>
+<li>Keyboard support is partial. Scripts can be written and edited with the keyboard editor (Shift+Enter, or the keyboard button in the scripting area), common commands have shortcuts, and open menus and dialogs can be operated from the keyboard. The settings, project and cloud menus, the tabs, the sprite area and the paint editor need a pointer.
+</li>
+<li>When Snap<em>!</em> is embedded in another web page, keyboard focus cannot leave the Snap<em>!</em> frame.
+</li>
+<li>The interface does not reflow and does not respond to browser text-spacing settings. It can be enlarged with the built-in Magnification setting (from 100% up to between 219% and 439%, depending on window size), with Zoom blocks, and with browser zoom.
+</li>
+<li>Visual options include dark and light themes (Default, Flat Bright, Flat design, Bright theme), block zoom, block fading, zebra coloring of nested blocks, and custom block categories with colors chosen by the user. Snap<em>!</em> does not follow operating system high-contrast or color-scheme settings.
+</li>
+<li>The page does not declare its language.
+</li></ul>
+<p>Components. Snap<em>!</em> is a web application and an authoring tool. The WCAG tables answer for the Web component. To avoid repeating the same answer in every row, authoring-tool conformance is reported once in 504.2 and 11.8.2, and documentation in 602.3 and 12.1.2.</p>
+<p>Section 508 exception. Snap<em>!</em> does not meet all WCAG 2.0 Level A and AA success criteria, so the exception in 501.1 does not apply and sections 502 and 503 are reported.</p>
+<h2 id="evaluation-methods-used">Evaluation Methods Used</h2>
+<p>The evaluation was carried out in December 2026 using:</p>
+<ul>
+<li>Review of the Snap<em>!</em> 12.4.6 source code.
+</li>
+<li>Scripted keyboard and pointer tests in Chromium (Chrome for Testing 159, driven by Playwright) at window sizes from 320 to 2560 CSS pixels wide, with Snap<em>!</em> loaded both directly and inside an iframe.
+</li>
+<li>Inspection of the page structure and of the accessibility tree the browser builds for the page.
+</li>
+<li>Color contrast calculated from the colors in the source code, and control sizes measured in the running application.
+</li></ul>
+<p>Not done for this report: testing with screen readers or other assistive technology, testing with users with disabilities, testing on touch devices, and testing in Firefox or Safari.</p>
+<h2 id="applicable-standards-guidelines">Applicable Standards/Guidelines</h2>
+<p>This report covers the degree of conformance for the following accessibility standard/guidelines:</p>
+<div class="table-responsive" role="region" aria-labelledby="applicable-standards-guidelines" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="applicable-standards-guidelines">
+<thead>
+<tr><th scope="col">Standard/Guideline</th><th scope="col">Included In Report</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><a href="http://www.w3.org/TR/2008/REC-WCAG20-20081211">Web Content Accessibility Guidelines 2.0</a></th><td><p>Level A (Yes)</p><p>Level AA (Yes)</p><p>Level AAA (No, except 2.5.5 Target Size)</p></td></tr>
+<tr><th scope="row"><a href="https://www.w3.org/TR/WCAG21">Web Content Accessibility Guidelines 2.1</a></th><td><p>Level A (Yes)</p><p>Level AA (Yes)</p><p>Level AAA (No, except 2.5.5 Target Size)</p></td></tr>
+<tr><th scope="row"><a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines 2.2</a></th><td><p>Level A (Yes)</p><p>Level AA (Yes)</p><p>Level AAA (No, except 2.5.5 Target Size)</p></td></tr>
+<tr><th scope="row"><a href="https://www.access-board.gov/ict/">Revised Section 508 standards published January 18, 2017 and corrected January 22, 2018</a></th><td>Yes</td></tr>
+<tr><th scope="row"><a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.01.01_60/en_301549v030101p.pdf">EN 301 549 Accessibility requirements for ICT products and services - V3.1.1 (2019-11)</a> AND <a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf">EN 301 549 Accessibility requirements for ICT products and services - V3.2.1 (2021-03)</a></th><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="terms">Terms</h2>
+<p>The terms used in the Conformance Level information are defined as follows:</p>
+<ul>
+<li><strong>Supports: </strong>The functionality of the product has at least one method that meets the criterion without known defects or meets with equivalent facilitation.
+</li>
+<li><strong>Partially Supports: </strong>Some functionality of the product does not meet the criterion.
+</li>
+<li><strong>Does Not Support: </strong>The majority of product functionality does not meet the criterion.
+</li>
+<li><strong>Not Applicable: </strong>The criterion is not relevant to the product.
+</li>
+<li><strong>Not Evaluated: </strong>The product has not been evaluated against the criterion. This can only be used in WCAG Level AAA criteria.
+</li></ul>
+<h2 id="wcag-2-x-report">WCAG 2.x Report</h2>
+<p>Tables 1 and 2 also document conformance with:</p>
+<ul>
+<li>EN 301 549:
+<ul>
+<li>Clause 9 - Web
+</li>
+<li>Clauses 10.1-10.4 of Clause 10 - Non-Web documents
+</li>
+<li>Clauses 11.1-11.4 and 11.8.2 of Clause 11 - Software
+</li>
+<li>Clauses 12.1.2 and 12.2.4 of Clause 12 - Documentation and support services
+</li></ul>
+</li>
+<li>Revised Section 508:
+<ul>
+<li>Chapter 5 - 501.1 Scope and 504.2 Content Creation or Editing
+</li>
+<li>Chapter 6 - 602.3 Electronic Support Documentation
+</li></ul>
+</li></ul>
+<p>Note: When reporting on conformance with the WCAG 2.x Success Criteria, they are scoped for full pages, complete processes, and accessibility-supported ways of using technology as documented in the <a href="https://www.w3.org/TR/WCAG21/#conformance-reqs">WCAG 2.1 Conformance Requirements</a>.</p>
+<h3 id="table-1-success-criteria-level-a">Table 1: Success Criteria, Level A</h3>
+<p><strong>Notes: </strong>Answers are for the Web component (the Snap<em>!</em> web application). See the Notes at the start of this report for authoring tool and documentation.</p>
+<div class="table-responsive" role="region" aria-labelledby="table-1-success-criteria-level-a" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="table-1-success-criteria-level-a">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#text-equiv-all">1.1.1 Non-text Content</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.1.1 (Web); 10.1.1.1 (Non-web document); 11.1.1.1.1 (Open Functionality Software); 11.1.1.1.2 (Closed Functionality Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Does Not Support</td><td>Web: The palette, blocks, buttons, icons, costumes and stage are drawn on a canvas element with no text alternative. The only element exposed to assistive technology is one unlabeled text field.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-av-only-alt">1.2.1 Audio-only and Video-only (Prerecorded)</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.1 (Web); 10.1.2.1 (Non-web document); 11.1.2.1.1 (Open Functionality Software); 11.1.2.1.2.1 and 11.1.2.1.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The Snap<em>!</em> interface contains no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-captions">1.2.2 Captions (Prerecorded)</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.2 (Web); 10.1.2.2 (Non-web document); 11.1.2.2 (Open Functionality Software); 11.1.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The Snap<em>!</em> interface contains no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-audio-desc">1.2.3 Audio Description or Media Alternative (Prerecorded)</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.3 (Web); 10.1.2.3 (Non-web document); 11.1.2.3.1 (Open Functionality Software); 11.1.2.3.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The Snap<em>!</em> interface contains no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#content-structure-separation-programmatic">1.3.1 Info and Relationships</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.1 (Web); 10.1.3.1 (Non-web document); 11.1.3.1.1 (Open Functionality Software); 11.1.3.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Does Not Support</td><td>Web: Structure and relationships (block nesting, palette categories, tabs, dialogs, field labels, lists and tables) are shown only visually on the canvas.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#content-structure-separation-sequence">1.3.2 Meaningful Sequence</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.2 (Web); 10.1.3.2 (Non-web document); 11.1.3.2.1 (Open Functionality Software); 11.1.3.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Does Not Support</td><td>Web: The canvas provides no programmatically determinable reading order.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#content-structure-separation-understanding">1.3.3 Sensory Characteristics</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.3 (Web); 10.1.3.3 (Non-web document); 11.1.3.3 (Open Functionality Software); 11.1.3.3 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Instructions in the interface do not depend only on shape, color, size, location or sound.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-without-color">1.4.1 Use of Color</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.1 (Web); 10.1.4.1 (Non-web document); 11.1.4.1 (Open Functionality Software); 11.1.4.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: Block shapes and text labels back up most uses of color. A block’s category is shown only by its color once the block is in a script, and the selected palette category and selected sprite are shown mainly by a color change.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-dis-audio">1.4.2 Audio Control</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.2 (Web); 10.1.4.2 (Non-web document); 11.1.4.2 (Open Functionality Software); 11.1.4.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Sound plays only when the user runs a script. The stop button and the Esc key stop all sound.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#keyboard-operation-keyboard-operable">2.1.1 Keyboard</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.1.1 (Web); 10.2.1.1 (Non-web document); 11.2.1.1.1 (Open Functionality Software); 11.2.1.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td><p>Web: Works from the keyboard: writing and editing scripts in the keyboard editor (Shift+Enter starts it; then arrow keys, Tab, Enter, Backspace, and typing a block name), running and stopping scripts (Ctrl+Enter, Esc), finding blocks (Ctrl+F), undo and redo, new, open and save (Ctrl+N, Ctrl+O, Ctrl+S), moving through a menu once it is open, and typing in and confirming dialogs.</p><p>Needs a pointer: opening the settings, project and cloud menus and context menus; the Scripts, Costumes and Sounds tabs; the sprite area; the paint editor; and the pause button.</p></td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#keyboard-operation-trapping">2.1.2 No Keyboard Trap</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.1.2 (Web); 10.2.1.2 (Non-web document); 11.2.1.2 (Open Functionality Software); 11.2.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: On the Snap<em>!</em> page itself, Esc leaves the keyboard editor, menus and dialogs. When Snap<em>!</em> is embedded in another page (in an iframe), Tab, Shift+Tab and Esc do not move focus out of the Snap<em>!</em> frame.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#character-key-shortcuts">2.1.4 Character Key Shortcuts</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.1.4 (Web); 10.2.1.4 (Non-web document); 11.2.1.4.1 (Open Functionality Software); 11.2.1.4.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: Single-key commands work only while the keyboard editor, a menu or a text field has focus.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#time-limits-required-behaviors">2.2.1 Timing Adjustable</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.2.1 (Web); 10.2.2.1 (Non-web document); 11.2.2.1 (Open Functionality Software); 11.2.2.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: Snap<em>!</em> sets no time limits.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#time-limits-pause">2.2.2 Pause, Stop, Hide</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.2.2 (Web); 10.2.2.2 (Non-web document); 11.2.2.2 (Open Functionality Software); 11.2.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: The interface has no content that moves, blinks or updates on its own. Running scripts can be paused or stopped with the pause and stop buttons, and stopped with Esc.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#seizure-does-not-violate">2.3.1 Three Flashes or Below Threshold</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.3.1 (Web); 10.2.3.1 (Non-web document); 11.2.3.1 (Open Functionality Software); 11.2.3.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: The interface does not flash. Projects written by users are not evaluated.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-skip">2.4.1 Bypass Blocks</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.1 (Web); 10.2.4.1 (Non-web document) – Does not apply; 11.2.4.1 (Open Functionality Software) – Does not apply; 11.2.4.1 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software) – Does not apply to non-web software; 504.2 (Authoring Tool); 602.3 (Support Docs) – Does not apply to non-web docs</p></th><td>Web: Not Applicable</td><td>Web: Snap<em>!</em> is a single page with no blocks of content repeated across pages.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-title">2.4.2 Page Titled</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.2 (Web); 10.2.4.2 (Non-web document); 11.2.4.2 (Open Functionality Software) - Does not apply; 11.2.4.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: The page title is “Snap<em>!</em>” followed by the project name, or by the version number when the project has no name.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-focus-order">2.4.3 Focus Order</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.3 (Web); 10.2.4.3 (Non-web document); 11.2.4.3 (Open Functionality Software); 11.2.4.3 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Where keyboard focus exists (the keyboard editor, menus and dialog text fields), it moves in an order that follows the layout.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-refs">2.4.4 Link Purpose (In Context)</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.4 (Web); 10.2.4.4 (Non-web document); 11.2.4.4 (Open Functionality Software); 11.2.4.4 (Closed Software; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: Menu items that open web pages (for example “Reference manual” and “Snap<em>!</em> website”) have clear visible labels, but they are not exposed as links to assistive technology.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#pointer-gestures">2.5.1 Pointer Gestures</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.5.1 (Web); 10.2.5.1 (Non-web document); 11.2.5.1 (Open Functionality Software); 11.2.5.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: No function needs a multipoint or path-based gesture.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#pointer-cancellation">2.5.2 Pointer Cancellation</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.5.2 (Web); 10.2.5.2 (Non-web document); 11.2.5.2 (Open Functionality Software); 11.2.5.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: Clicks act on the up-event and can be aborted by moving off the control. Block drops can be undone.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#label-in-name">2.5.3 Label in Name</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.5.3 (Web); 10.2.5.3 (Non-web document); 11.2.5.3.1 (Open Functionality Software); 11.2.5.3.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Does Not Support</td><td>Web: Visible labels are not exposed as accessible names, so speech-recognition users cannot activate controls by name.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#motion-actuation">2.5.4 Motion Actuation</a> (Level A 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.5.4 (Web); 10.2.5.4 (Non-web document); 11.2.5.4 (Open Functionality Software); 11.2.5.4 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Not Applicable</td><td>Web: No function is operated by device motion or user motion.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#meaning-doc-lang-id">3.1.1 Language of Page</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.1.1 (Web); 10.3.1.1 (Non-web document); 11.3.1.1.1 (Open Functionality Software); 11.3.1.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Does Not Support</td><td>Web: The page’s html element has no lang attribute, including after the interface language is changed.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#consistent-behavior-receive-focus">3.2.1 On Focus</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.2.1 (Web); 10.3.2.1 (Non-web document); 11.3.2.1 (Open Functionality Software); 11.3.2.1 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Moving focus does not cause a change of context.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#consistent-behavior-unpredictable-change">3.2.2 On Input</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.2.2 (Web); 10.3.2.2 (Non-web document); 11.3.2.2 (Open Functionality Software); 11.3.2.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Entering data or changing a setting does not cause an unexpected change of context.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#consistent-help">3.2.6 Consistent Help</a> (Level A 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Not Applicable</td><td>Web: Snap<em>!</em> is a single page. Help is always reached the same way: “Reference manual” in the Snap<em>!</em> menu, and “help…” in each block’s context menu.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#minimize-error-identified">3.3.1 Error Identification</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.3.1 (Web); 10.3.3.1 (Non-web document); 11.3.3.1.1 (Open Functionality Software); 11.3.3.1.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: A script error is marked with a red outline on the failing script and a text bubble that describes the error; cloud errors appear in a dialog. These messages are drawn on the canvas and are not exposed to assistive technology.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#minimize-error-cues">3.3.2 Labels or Instructions</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.3.2 (Web); 10.3.3.2 (Non-web document); 11.3.3.2 (Open Functionality Software); 11.3.3.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Dialog fields have visible text labels, and block input slots are labeled by the text of the block around them.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#redundant-entry">3.3.7 Redundant Entry</a> (Level A 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: No process asks the user to re-enter information already given in that process.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#ensure-compat-parses">4.1.1 Parsing</a> (Level A)</p><p>Applies to: WCAG 2.0 and 2.1 – Always answer ‘Supports’. WCAG 2.2 (obsolete and removed) – Does not apply.</p><p><strong>EN 301 549 Criteria: </strong>9.4.1.1 (Web); 10.4.1.1 (Non-web document); 11.4.1.1.1 (Open Functionality Software); 11.4.1.1.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Supports</td><td>For WCAG 2.0, 2.1, EN 301 549, and Revised 508 Standards, the September 2023 errata update indicates this criterion is always supported. See the <a href="https://www.w3.org/WAI/WCAG20/errata/">WCAG 2.0 Editorial Errata</a> and the <a href="https://www.w3.org/WAI/WCAG21/errata/">WCAG 2.1 Editorial Errata</a>.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#ensure-compat-rsv">4.1.2 Name, Role, Value</a> (Level A)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.4.1.2 (Web); 10.4.1.2 (Non-web document); 11.4.1.2.1 (Open Functionality Software); 11.4.1.2.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Does Not Support</td><td>Web: No control exposes a name, role, state or value. The accessibility tree contains one unnamed text field.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="table-2-success-criteria-level-aa">Table 2: Success Criteria, Level AA</h3>
+<p><strong>Notes: </strong>Answers are for the Web component (the Snap<em>!</em> web application).</p>
+<div class="table-responsive" role="region" aria-labelledby="table-2-success-criteria-level-aa" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="table-2-success-criteria-level-aa">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-real-time-captions">1.2.4 Captions (Live)</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.4 (Web); 10.1.2.4 (Non-web document); 11.1.2.4 (Open Functionality Software); 11.1.2.4 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The Snap<em>!</em> interface contains no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#media-equiv-audio-desc-only">1.2.5 Audio Description (Prerecorded)</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.2.5 (Web); 10.1.2.5 (Non-web document); 11.1.2.5 (Open Functionality Software); 11.1.2.5 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Not Applicable</td><td>Web: The Snap<em>!</em> interface contains no prerecorded or live audio or video.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#orientation">1.3.4 Orientation</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.4 (Web); 10.1.3.4 (Non-web document); 11.1.3.4 (Open Functionality Software); 11.1.3.4 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: The interface resizes to the window in portrait and landscape orientation.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#identify-input-purpose">1.3.5 Identify Input Purpose</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.3.5 (Web); 10.1.3.5 (Non-web document); 11.1.3.5.1 (Open Functionality Software); 11.1.3.5.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Does Not Support</td><td>Web: The log in and sign up fields are drawn on the canvas and cannot identify their purpose (for example with autocomplete attributes).</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-contrast">1.4.3 Contrast (Minimum)</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.3 (Web); 10.1.4.3 (Non-web document); 11.1.4.3 (Open Functionality Software); 11.1.4.3 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: White block labels have less than 4.5:1 contrast on most block colors: control 2.1:1, operators 2.3:1, variables 2.8:1, other 2.96:1, pen 3.3:1, sensing 3.4:1, sound 3.7:1, lists 4.2:1. Motion (4.8:1) and looks (4.6:1) pass. Users can create custom block categories with colors of their choice.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-scale">1.4.4 Resize text</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.4 (Web); 10.1.4.4 (Non-web document); 11.1.4.4.1 (Open Functionality Software); 11.1.4.4.2 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: The Magnification setting enlarges the whole interface, text included, to 200% or more in windows of 1280×800 CSS pixels and larger. Browser zoom to 200% also works at that size. Zoom blocks enlarges blocks separately.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#visual-audio-contrast-text-presentation">1.4.5 Images of Text</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.5 (Web); 10.1.4.5 (Non-web document); 11.1.4.5.1 (Open Functionality Software); 11.1.4.5.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: The help screens for individual blocks (“help…” in a block’s context menu) are PNG images of text.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#reflow">1.4.10 Reflow</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.10 (Web); 10.1.4.10 (Non-web document); 11.1.4.10 (Open Functionality Software); 11.1.4.10 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Does Not Support</td><td>Web: The interface does not reflow. It needs at least 583×238 CSS pixels; in a narrower window (for example 320 pixels wide) it is cut off and cannot be scrolled.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#non-text-contrast">1.4.11 Non-text Contrast</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.11 (Web); 10.1.4.11 (Non-web document); 11.1.4.11 (Open Functionality Software); 11.1.4.11 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td>Web: In the bright themes, control (2.1:1), operators (2.3:1), variables (2.8:1) and “other” (2.96:1) blocks have less than 3:1 contrast against the white background. Block colors meet 3:1 against the default dark theme.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#text-spacing">1.4.12 Text Spacing</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.12 (Web); 10.1.4.12 (Non-web document); 11.1.4.12 (Open Functionality Software); 11.1.4.12 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Does Not Support</td><td>Web: Text is drawn on the canvas. User style sheets, extensions and bookmarklets that change line, paragraph, letter or word spacing have no effect.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#content-on-hover-or-focus">1.4.13 Content on Hover or Focus</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.1.4.13 (Web); 10.1.4.13 (Non-web document); 11.1.4.13 (Open Functionality Software); 11.1.4.13 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td>Web: Hint bubbles on buttons appear on pointer hover. They disappear when the pointer moves off the button or onto the bubble, and cannot be dismissed from the keyboard.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-mult-loc">2.4.5 Multiple Ways</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.5 (Web); 10.2.4.5 (Non-web document) – Does not apply; 11.2.4.5 (Open Functionality Software) – Does not apply; 11.2.4.5 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software) – Does not apply to non-web software; 504.2 (Authoring Tool); 602.3 (Support Docs) – Does not apply to non-web docs</p></th><td>Web: Not Applicable</td><td>Web: Snap<em>!</em> is a single page.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-descriptive">2.4.6 Headings and Labels</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.6 (Web); 10.2.4.6 (Non-web document); 11.2.4.6 (Open Functionality Software); 11.2.4.6 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Dialog titles, tab names, palette category names and field labels describe their purpose. They are visible only; see 1.3.1 and 4.1.2.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#navigation-mechanisms-focus-visible">2.4.7 Focus Visible</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.2.4.7 (Web); 10.2.4.7 (Non-web document); 11.2.4.7 (Open Functionality Software); 11.2.4.7 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: The keyboard editor shows a cursor or an outline at its current position, text fields show a caret, and the current menu item is highlighted.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum">2.4.11 Focus Not Obscured (Minimum)</a> (Level AA 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: The keyboard editor scrolls its current position into view. Menus and dialogs open on top of other content.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#dragging-movements">2.5.7 Dragging Movements</a> (Level AA 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td>Web: With a pointer, scripts are built by dragging blocks, and sprites, costumes and sounds are rearranged by dragging; there is no single-pointer alternative without dragging. The keyboard editor is an alternative for building scripts.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#target-size-minimum">2.5.8 Target Size (Minimum)</a> (Level AA 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: With the Magnification setting at 200% (available in windows of 1280×800 CSS pixels and larger), all controls are at least 24×24 CSS pixels. At the default 100%, some are smaller: palette category buttons (81×17), tabs (20 high), input slots (27×14) and input slot arrows (12×12).</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#meaning-other-lang-id">3.1.2 Language of Parts</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.1.2 (Web); 10.3.1.2 (Non-web document); 11.3.1.2 (Open Functionality Software) – Does not apply; 11.3.1.2 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Does Not Support</td><td>Web: Text in other languages (for example the language names in the language menu) cannot be marked with its language on the canvas.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#consistent-behavior-consistent-locations">3.2.3 Consistent Navigation</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.2.3 (Web); 10.3.2.3 (Non-web document) – Does not apply; 11.3.2.3 (Open Functionality Software) – Does not apply; 11.3.2.3 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software) – Does not apply to non-web software; 504.2 (Authoring Tool); 602.3 (Support Docs) – Does not apply to non-web docs</p></th><td>Web: Not Applicable</td><td>Web: Snap<em>!</em> is a single page.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#consistent-behavior-consistent-functionality">3.2.4 Consistent Identification</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.2.4 (Web); 10.3.2.4 (Non-web document) – Does not apply; 11.3.2.4 (Open Functionality Software) – Does not apply; 11.3.2.4 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software) – Does not apply to non-web software; 504.2 (Authoring Tool); 602.3 (Support Docs) – Does not apply to non-web docs</p></th><td>Web: Supports</td><td>Web: Controls with the same function look the same and have the same label throughout.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#minimize-error-suggestions">3.3.3 Error Suggestion</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.3.3 (Web); 10.3.3.3 (Non-web document); 11.3.3.3 (Open Functionality Software); 11.3.3.3 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Partially Supports</td><td>Web: Error bubbles and cloud dialogs describe what went wrong, but not all of them suggest a correction, and none are exposed to assistive technology.</td></tr>
+<tr><th scope="row"><p><a href="http://www.w3.org/TR/WCAG20/#minimize-error-reversible">3.3.4 Error Prevention (Legal, Financial, Data)</a> (Level AA)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.3.3.4 (Web); 10.3.3.4 (Non-web document); 11.3.3.4 (Open Functionality Software); 11.3.3.4 (Closed Software); 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p><strong>Revised Section 508: </strong>501 (Web)(Software); 504.2 (Authoring Tool); 602.3 (Support Docs)</p></th><td>Web: Supports</td><td>Web: Deleting or replacing a cloud project, and sharing or publishing one, ask for confirmation first. Block drops can be undone, and Snap<em>!</em> warns before a page with unsaved work is closed.</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum">3.3.8 Accessible Authentication (Minimum)</a> (Level AA 2.2 only)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Supports</td><td>Web: Log in needs only a user name and password, and both fields accept pasted text. Password managers cannot fill the fields automatically (see 1.3.5).</td></tr>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#status-messages">4.1.3 Status Messages</a> (Level AA 2.1 and 2.2)</p><p><strong>Also applies to:</strong></p><p><strong>EN 301 549 Criteria: </strong>9.4.1.3 (Web); 10.4.1.3 (Non-web document); 11.4.1.3 (Open Functionality Software); 11.4.1.3 (Closed Software) – Does not apply; 11.8.2 (Authoring Tool); 12.1.2 (Product Docs); 12.2.4 (Support Docs)</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Does Not Support</td><td>Web: Status messages (for example save and export notices and cloud messages) are drawn on the canvas and are not announced.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="table-3-success-criteria-level-aaa">Table 3: Success Criteria, Level AAA</h3>
+<p><strong>Notes: </strong>Only 2.5.5 Target Size was evaluated. The other Level AAA criteria were not evaluated and their rows are left out.</p>
+<div class="table-responsive" role="region" aria-labelledby="table-3-success-criteria-level-aaa" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="table-3-success-criteria-level-aaa">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><p><a href="https://www.w3.org/TR/WCAG21/#target-size">2.5.5 Target Size</a> (Level AAA 2.1 and 2.2)</p><p>EN 301 549 Criteria – Does not apply</p><p>Revised Section 508 – Does not apply</p></th><td>Web: Partially Supports</td><td>Web: Most controls reach 44×44 CSS pixels at 262% Magnification, and input slot arrows at 367% (or with Zoom blocks added). Those settings are available only in large windows: the maximum Magnification is 219% at 1280×800, 329% at 1920×1080 and 439% at 2560×1440.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="revised-section-508-report">Revised Section 508 Report</h2>
+<p><strong>Notes: </strong>Snap<em>!</em> is web-based software. Chapter 4 (Hardware) does not apply.</p>
+<h3 id="chapter-3-functional-performance-criteria-fpc">Chapter 3: Functional Performance Criteria (FPC)</h3>
+<p><strong>Notes: </strong>Ratings follow from the WCAG results. No testing with assistive technology was done.</p>
+<div class="table-responsive" role="region" aria-labelledby="chapter-3-functional-performance-criteria-fpc" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="chapter-3-functional-performance-criteria-fpc">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">302.1 Without Vision</th><td>Does Not Support</td><td>Snap<em>!</em> cannot be used with a screen reader, and has no built-in speech output for its interface.</td></tr>
+<tr><th scope="row">302.2 With Limited Vision</th><td>Partially Supports</td><td>Users can enlarge the whole interface with Magnification, enlarge blocks with Zoom blocks, and choose dark or light themes; operating system and browser magnifiers also work. The interface does not reflow, several block labels have low contrast, and system high-contrast settings are not followed.</td></tr>
+<tr><th scope="row">302.3 Without Perception of Color</th><td>Partially Supports</td><td>Shape and text back up most uses of color. A block’s category is shown by color alone once the block is in a script.</td></tr>
+<tr><th scope="row">302.4 Without Hearing</th><td>Supports</td><td>No function of the interface needs hearing. A clicking sound for block drops is optional.</td></tr>
+<tr><th scope="row">302.5 With Limited Hearing</th><td>Supports</td><td>No function of the interface needs hearing.</td></tr>
+<tr><th scope="row">302.6 Without Speech</th><td>Supports</td><td>No function needs speech.</td></tr>
+<tr><th scope="row">302.7 With Limited Manipulation</th><td>Partially Supports</td><td>Scripts can be built with the keyboard editor instead of dragging. Other functions need a pointer and some need dragging, and Snap<em>!</em> cannot be operated with speech recognition or switch software that relies on the accessibility tree.</td></tr>
+<tr><th scope="row">302.8 With Limited Reach and Strength</th><td>Partially Supports</td><td>Pointer use involves press-and-hold dragging. The keyboard editor avoids dragging for scripts only.</td></tr>
+<tr><th scope="row">302.9 With Limited Language, Cognitive, and Learning Abilities</th><td>Partially Supports</td><td>Blocks remove the need to type syntax, the interface is available in 49 languages, each block has a help screen, and block drops can be undone. Text cannot be read aloud or restyled by reading-support tools, and error messages do not always suggest a fix.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="chapter-4-hardware">Chapter 4: Hardware</h3>
+<p><strong>Notes: </strong>Not Applicable. Snap<em>!</em> is software and has no hardware. The table is left out.</p>
+<h3 id="chapter-5-software">Chapter 5: Software</h3>
+<p><strong>Notes: </strong>Snap<em>!</em> is a web application and an authoring tool. Because it does not meet all WCAG 2.0 Level A and AA criteria, 502 and 503 are reported.</p>
+<div class="table-responsive" role="region" aria-labelledby="chapter-5-software" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="chapter-5-software">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">501.1 Scope – Incorporation of WCAG 2.0 AA</th><td>See WCAG 2.x section</td><td>See information in WCAG 2.x section</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>502 Interoperability with Assistive Technology</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">502.2.1 User Control of Accessibility Features</th><td>Not Applicable</td><td>Applies to platform software. Snap<em>!</em> is not a platform.</td></tr>
+<tr><th scope="row">502.2.2 No Disruption of Accessibility Features</th><td>Supports</td><td>Snap<em>!</em> does not disrupt platform accessibility features such as screen magnifiers or Sticky Keys.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>502.3 Accessibility Services</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">502.3.1 Object Information</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.2 Modification of Object Information</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.3 Row, Column, and Headers</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.4 Values</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.5 Modification of Values</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.6 Label Relationships</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.7 Hierarchical Relationships</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.8 Text</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.9 Modification of Text</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.10 List of Actions</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.11 Actions on Objects</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.12 Focus Cursor</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.13 Modification of Focus Cursor</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.3.14 Event Notification</th><td>Does Not Support</td><td>Not exposed to assistive technology: the interface is drawn on a canvas element.</td></tr>
+<tr><th scope="row">502.4 Platform Accessibility Features</th><td>Not Applicable</td><td>Applies to platforms and platform software.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>503 Applications</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">503.2 User Preferences</th><td>Not Applicable</td><td>Web applications are excepted from 503.2. Snap<em>!</em> has its own settings for size and color theme and does not follow platform color or contrast settings.</td></tr>
+<tr><th scope="row">503.3 Alternative User Interfaces</th><td>Not Applicable</td><td>Snap<em>!</em> does not provide an alternative user interface that functions as assistive technology.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>503.4 User Controls for Captions and Audio Description</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">503.4.1 Caption Controls</th><td>Not Applicable</td><td>Snap<em>!</em> has no controls for playing video with captions.</td></tr>
+<tr><th scope="row">503.4.2 Audio Description Controls</th><td>Not Applicable</td><td>Snap<em>!</em> has no controls for playing video with audio description.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>504 Authoring Tools</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">504.2 Content Creation or Editing (if not authoring tool, enter &quot;not applicable&quot;)</th><td>Does Not Support</td><td>Projects made with Snap<em>!</em> are shown on the same canvas and have the same limits as the editor. Authors cannot add text alternatives, captions, names, roles, structure or language information, so projects cannot meet most Level A and AA criteria. Authors do control color, timing, sound and keyboard events in their projects.</td></tr>
+<tr><th scope="row">504.2.1 Preservation of Information Provided for Accessibility in Format Conversion</th><td>Not Applicable</td><td>Snap<em>!</em> does not convert content that contains accessibility information between formats.</td></tr>
+<tr><th scope="row">504.2.2 PDF Export</th><td>Not Applicable</td><td>Snap<em>!</em> does not export PDF files.</td></tr>
+<tr><th scope="row">504.3 Prompts</th><td>Does Not Support</td><td>Snap<em>!</em> does not prompt authors to create accessible content.</td></tr>
+<tr><th scope="row">504.4 Templates</th><td>Not Applicable</td><td>Snap<em>!</em> does not provide templates. Its example projects have the same limits as other projects.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="chapter-6-support-documentation-and-services">Chapter 6: Support Documentation and Services</h3>
+<p><strong>Notes: </strong>Documentation reviewed: the PDF Snap<em>!</em> Reference Manual (version 8.0) and the per-block help screens. The HTML manual at docs.snap.berkeley.edu, which the “Reference manual” menu item opens, is still being written and was not evaluated.</p>
+<div class="table-responsive" role="region" aria-labelledby="chapter-6-support-documentation-and-services" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="chapter-6-support-documentation-and-services">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr class="vpat-heading-row"><th scope="row"><strong>601.1 Scope</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>602 Support Documentation</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">602.2 Accessibility and Compatibility Features</th><td>Partially Supports</td><td>The PDF Reference Manual documents keyboard editing, Zoom blocks, Fade blocks, Flat design and zebra coloring. It does not document the Magnification setting or the Bright theme.</td></tr>
+<tr><th scope="row">602.3 Electronic Support Documentation</th><td>Does Not Support</td><td>The PDF Reference Manual is untagged (no headings, reading order or text alternatives for its images). The per-block help screens are images of text with no text alternative. The HTML manual was not evaluated.</td></tr>
+<tr><th scope="row">602.4 Alternate Formats for Non-Electronic Support Documentation</th><td>Not Applicable</td><td>There is no non-electronic documentation.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>603 Support Services</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">603.2 Information on Accessibility and Compatibility Features</th><td>Supports</td><td>Questions about accessibility and compatibility features are answered through the contact email address and the community forum.</td></tr>
+<tr><th scope="row">603.3 Accommodation of Communication Needs</th><td>Supports</td><td>Support is given in writing, by email and on the forum, and does not depend on voice calls.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="en-301-549-report">EN 301 549 Report</h2>
+<p><strong>Notes: </strong>Snap<em>!</em> is web content. The requirements of Clause 9 are reported in the WCAG 2.x Report. Clauses 6, 7, 8 and 13 do not apply and their tables are left out.</p>
+<h3 id="clause-4-functional-performance-statements-fps">Clause 4: Functional Performance Statements (FPS)</h3>
+<p><strong>Notes: </strong>Ratings follow from the WCAG results. No testing with assistive technology was done.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-4-functional-performance-statements-fps" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-4-functional-performance-statements-fps">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">4.2.1 Usage without vision</th><td>Does Not Support</td><td>Snap<em>!</em> cannot be used with a screen reader, and has no built-in speech output for its interface.</td></tr>
+<tr><th scope="row">4.2.2 Usage with limited vision</th><td>Partially Supports</td><td>Magnification, Zoom blocks, and dark and light themes are available. The interface does not reflow, several block labels have low contrast, and system high-contrast settings are not followed.</td></tr>
+<tr><th scope="row">4.2.3 Usage without perception of colour</th><td>Partially Supports</td><td>Shape and text back up most uses of color. A block’s category is shown by color alone once the block is in a script.</td></tr>
+<tr><th scope="row">4.2.4 Usage without hearing</th><td>Supports</td><td>No function of the interface needs hearing.</td></tr>
+<tr><th scope="row">4.2.5 Usage with limited hearing</th><td>Supports</td><td>No function of the interface needs hearing.</td></tr>
+<tr><th scope="row">4.2.6 Usage with no or limited vocal capability</th><td>Supports</td><td>No function needs speech.</td></tr>
+<tr><th scope="row">4.2.7 Usage with limited manipulation or strength</th><td>Partially Supports</td><td>Scripts can be built with the keyboard editor instead of dragging. Other functions need a pointer and some need dragging, and Snap<em>!</em> cannot be operated with speech recognition or switch software that relies on the accessibility tree.</td></tr>
+<tr><th scope="row">4.2.8 Usage with limited reach</th><td>Not Applicable</td><td>Snap<em>!</em> is software with no physical controls.</td></tr>
+<tr><th scope="row">4.2.9 Minimize photosensitive seizure triggers</th><td>Supports</td><td>The interface does not flash. Projects written by users are not evaluated.</td></tr>
+<tr><th scope="row">4.2.10 Usage with limited cognition, language or learning</th><td>Partially Supports</td><td>Blocks remove the need to type syntax, the interface is available in 49 languages, each block has a help screen, and block drops can be undone. Text cannot be read aloud or restyled by reading-support tools, and error messages do not always suggest a fix.</td></tr>
+<tr><th scope="row">4.2.11 Privacy</th><td>Supports</td><td>The accessibility features do not reduce privacy. Password entry is masked.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-5-generic-requirements">Clause 5: Generic Requirements</h3>
+<p><strong>Notes: </strong>Snap<em>!</em> has no closed functionality, biometrics or hardware.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-5-generic-requirements" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-5-generic-requirements">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">5.1 Closed functionality (5.1.2 through 5.1.7)</th><td>Not Applicable</td><td>Snap<em>!</em> has no closed functionality.</td></tr>
+<tr><th scope="row">5.2 Activation of accessibility features</th><td>Partially Supports</td><td>Keyboard editing can be started from the keyboard (Shift+Enter). Magnification, themes and the other visual settings are in the settings menu, which opens only with a pointer and is shown at the default size until Magnification has been set. Settings are remembered by the browser.</td></tr>
+<tr><th scope="row">5.3 Biometrics</th><td>Not Applicable</td><td>Snap<em>!</em> does not use biometrics.</td></tr>
+<tr><th scope="row">5.4 Preservation of accessibility information during conversion</th><td>Not Applicable</td><td>Snap<em>!</em> does not convert information or communication between formats.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>5.5 Operable parts</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">5.5.1 Means of operation</th><td>Not Applicable</td><td>Snap<em>!</em> has no physical operable parts.</td></tr>
+<tr><th scope="row">5.5.2 Operable parts discernibility</th><td>Not Applicable</td><td>Snap<em>!</em> has no physical operable parts.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>5.6 Locking or toggle controls</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">5.6.1 Tactile or auditory status</th><td>Not Applicable</td><td>Snap<em>!</em> has no physical locking or toggle controls.</td></tr>
+<tr><th scope="row">5.6.2 Visual status</th><td>Not Applicable</td><td>Snap<em>!</em> has no physical locking or toggle controls.</td></tr>
+<tr><th scope="row">5.7 Key repeat</th><td>Not Applicable</td><td>Key repeat is controlled by the platform.</td></tr>
+<tr><th scope="row">5.8 Double-strike key acceptance</th><td>Not Applicable</td><td>Snap<em>!</em> does not provide a keyboard or keypad.</td></tr>
+<tr><th scope="row">5.9 Simultaneous user actions</th><td>Supports</td><td>Keyboard shortcuts use modifier keys and work with the platform’s Sticky Keys. No function needs several simultaneous pointer contacts.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-6-ict-with-two-way-voice-communication">Clause 6: ICT with Two-Way Voice Communication</h3>
+<p><strong>Notes: </strong>Not Applicable. Snap<em>!</em> does not provide two-way voice communication. The table is left out.</p>
+<h3 id="clause-7-ict-with-video-capabilities">Clause 7: ICT with Video Capabilities</h3>
+<p><strong>Notes: </strong>Not Applicable. Snap<em>!</em> does not play video with synchronized audio. The table is left out.</p>
+<h3 id="clause-8-hardware">Clause 8: Hardware</h3>
+<p><strong>Notes: </strong>Not Applicable. Snap<em>!</em> is software and has no hardware. The table is left out.</p>
+<h3 id="clause-9-web-see-wcag-2-x-report">Clause 9: Web (see WCAG 2.x Report)</h3>
+<p><strong>Notes: </strong>See the WCAG 2.x Report.</p>
+<h3 id="clause-10-non-web-documents">Clause 10: Non-Web Documents</h3>
+<p><strong>Notes: </strong>Snap<em>!</em> is not a non-web document. Product documentation is reported in Clause 12.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-10-non-web-documents" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-10-non-web-documents">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr class="vpat-heading-row"><th scope="row"><strong>10.0 General (informative)</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">10.1.1.1 through 10.4.1.3</th><td>Not Applicable</td><td>Snap<em>!</em> is not a non-web document.</td></tr>
+<tr><th scope="row">10.5 Caption positioning</th><td>Not Applicable</td><td>Snap<em>!</em> is not a non-web document.</td></tr>
+<tr><th scope="row">10.6 Audio description timing</th><td>Not Applicable</td><td>Snap<em>!</em> is not a non-web document.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-11-software">Clause 11: Software</h3>
+<p><strong>Notes: </strong>Snap<em>!</em> is web content, so clauses 11.1 through 11.4 are answered by the Web answers in the WCAG 2.x Report, and 11.5 (which applies to non-web software) is not applicable.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-11-software" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-11-software">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.0 General (informative)</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">11.1.1.1 through 11.4.1.3</th><td>See WCAG 2.x section</td><td>See information in WCAG 2.x section</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.5 Interoperability with assistive technology</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.5.1 Closed functionality</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.5.2 Accessibility services</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">11.5.2.1 Platform accessibility service support for software that provides a user interface</th><td>See 11.5.2.5 through 11.5.2.17</td><td>See information in 11.5.2.5 through 11.5.2.17</td></tr>
+<tr><th scope="row">11.5.2.2 Platform accessibility service support for assistive technologies</th><td>See 11.5.2.5 through 11.5.2.17</td><td>See information in 11.5.2.5 through 11.5.2.17</td></tr>
+<tr><th scope="row">11.5.2.3 through 11.5.2.17</th><td>Not Applicable</td><td>Clause 11.5 applies to non-web software. For this web application, see 4.1.2 Name, Role, Value in the WCAG 2.x Report (Does Not Support) and 502.3 in the Section 508 report.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.6 Documented accessibility usage</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">11.6.1 User control of accessibility features</th><td>Not Applicable</td><td>Applies to platform software.</td></tr>
+<tr><th scope="row">11.6.2 No disruption of accessibility features</th><td>Supports</td><td>Snap<em>!</em> does not disrupt platform accessibility features such as screen magnifiers or Sticky Keys.</td></tr>
+<tr><th scope="row">11.7 User preferences</th><td>Partially Supports</td><td>Snap<em>!</em> follows browser zoom. It does not follow platform settings for color, contrast, font type or font size; it has its own Magnification and theme settings instead.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.8 Authoring tools</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>11.8.1 Content technology</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">11.8.2 Accessible content creation</th><td>Does Not Support</td><td>Projects made with Snap<em>!</em> are shown on the same canvas and have the same limits as the editor. Authors cannot add text alternatives, captions, names, roles, structure or language information, so projects cannot meet most Level A and AA criteria.</td></tr>
+<tr><th scope="row">11.8.3 Preservation of accessibility information in transformations</th><td>Not Applicable</td><td>Snap<em>!</em> does not restructure or re-code content that contains accessibility information.</td></tr>
+<tr><th scope="row">11.8.4 Repair assistance</th><td>Not Applicable</td><td>Snap<em>!</em> has no accessibility checking function.</td></tr>
+<tr><th scope="row">11.8.5 Templates</th><td>Not Applicable</td><td>Snap<em>!</em> does not provide templates.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-12-documentation-and-support-services">Clause 12: Documentation and Support Services</h3>
+<p><strong>Notes: </strong>See the notes for Section 508 Chapter 6.</p>
+<div class="table-responsive" role="region" aria-labelledby="clause-12-documentation-and-support-services" tabindex="0">
+<table class="table table-bordered vpat-table" aria-labelledby="clause-12-documentation-and-support-services">
+<thead>
+<tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr>
+</thead>
+<tbody>
+<tr class="vpat-heading-row"><th scope="row"><strong>12.1 Product documentation</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">12.1.1 Accessibility and compatibility features</th><td>Partially Supports</td><td>The PDF Reference Manual documents keyboard editing, Zoom blocks, Fade blocks, Flat design and zebra coloring. It does not document the Magnification setting or the Bright theme.</td></tr>
+<tr><th scope="row">12.1.2 Accessible documentation</th><td>Does Not Support</td><td>The PDF Reference Manual is untagged. The per-block help screens are images of text with no text alternative. The HTML manual was not evaluated.</td></tr>
+<tr class="vpat-heading-row"><th scope="row"><strong>12.2 Support Services</strong></th><td>Heading cell – no response required</td><td>Heading cell – no response required</td></tr>
+<tr><th scope="row">12.2.2 Information on accessibility and compatibility features</th><td>Supports</td><td>Questions about accessibility and compatibility features are answered through the contact email address and the community forum.</td></tr>
+<tr><th scope="row">12.2.3 Effective communication</th><td>Supports</td><td>Support is given in writing, by email and on the forum.</td></tr>
+<tr><th scope="row">12.2.4 Accessible documentation</th><td>Does Not Support</td><td>Support refers users to the same documentation (see 12.1.2).</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="clause-13-ict-providing-relay-or-emergency-service-access">Clause 13: ICT Providing Relay or Emergency Service Access</h3>
+<p><strong>Notes: </strong>Not Applicable. Snap<em>!</em> does not provide relay or emergency service access. The table is left out.</p>
+<h2 id="legal-disclaimer-snap">Legal Disclaimer (Snap<em>!</em>)</h2>
+<p>This report describes the product version named above as evaluated in December 2026. It is provided for information only, is not a certification or warranty, and may be revised as the product changes.</p>
+<p>“Voluntary Product Accessibility Template” and “VPAT” are registered service marks of the Information Technology Industry Council (ITI).</p>
+{% endcapture %}
+{% include section.html %}
